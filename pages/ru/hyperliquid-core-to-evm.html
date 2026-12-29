@@ -1,0 +1,374 @@
+<!doctype html><html lang=ru><head><meta http-equiv=Content-Security-Policy content="default-src 'none'; script-src 'sha256-bxWkNE8XdKwqLGjuatxWSJWNTS7rR5QaTMtviX/6k5Y='; style-src 'sha256-G2SKX1mUDyFk4GZoo38+t2AgLQnkmvA/Cz17yN7Nq3E='; connect-src https://api.hyperliquid.xyz https://rpc.hyperliquid.xyz; img-src 'self'; base-uri 'none'; form-action 'none'"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hyperliquid: из Core в EVM – banochkin.com DAO</title><meta name=description content="Переведите USDC, USDT0, HYPE, UBTC и любой другой связанный токен из HyperCore в HyperEVM одной подписью кошелька. Работает, когда app.hyperliquid.xyz не пускает ваш адрес."><meta name=robots content="max-image-preview:large"><link rel=canonical href=https://banochkin.com/ru/tools/hyperliquid-core-to-evm/><link rel=alternate hreflang=x-default href=https://banochkin.com/tools/hyperliquid-core-to-evm/><link rel=alternate hreflang=en href=https://banochkin.com/tools/hyperliquid-core-to-evm/><link rel=alternate hreflang=ru href=https://banochkin.com/ru/tools/hyperliquid-core-to-evm/><meta name=theme-color content="#0a0a0b"><meta property="og:type" content="website"><meta property="og:site_name" content="banochkin.com DAO"><meta property="og:title" content="Hyperliquid: из Core в EVM – banochkin.com DAO"><meta property="og:description" content="Переведите USDC, USDT0, HYPE, UBTC и любой другой связанный токен из HyperCore в HyperEVM одной подписью кошелька. Работает, когда app.hyperliquid.xyz не пускает ваш адрес."><meta property="og:url" content="https://banochkin.com/ru/tools/hyperliquid-core-to-evm/"><meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://banochkin.com/og/ru/tools-hyperliquid-core-to-evm-11358917.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hyperliquid: из Core в EVM"><meta name=twitter:card content="summary_large_image"><meta name=twitter:site content="@banochkincom"><meta name=generator content="meow CMS 2.0.1"><style>* { box-sizing: border-box; }
+body { margin: 0; padding: 1.5rem 1rem 3rem; background: #0a0a0b; color: #e8e8ea;
+  font: 1rem/1.5 system-ui, -apple-system, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; display: grid; gap: 1.5rem; }
+a { color: #fafafa; }
+h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; color: #fafafa; }
+h2 { margin: 0; font-size: 1.125rem; line-height: 1.25; color: #fafafa; }
+p, ol, ul { margin: 0; color: #b4b4b9; }
+ol, ul { padding-left: 1.5rem; }
+code, dd, input, select, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+code { font-size: 0.875rem; color: #e8e8ea; overflow-wrap: anywhere; }
+.back { font-size: 0.875rem; }
+.bare { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem;
+  font-size: 0.875rem; color: #c9c9cd; }
+.intro, .text, .tool { display: grid; gap: 0.75rem; }
+.text h2:not(:first-child) { padding-top: 0.75rem; }
+.tool { padding: 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem; }
+dl { margin: 0; display: grid; gap: 0.5rem; }
+dt { font-size: 0.75rem; color: #8d8d92; text-transform: uppercase; letter-spacing: .04em; }
+dd { margin: 0; font-size: 0.875rem; word-break: break-all; }
+label { font-size: 0.875rem; color: #8d8d92; }
+.amount { display: flex; gap: 0.5rem; }
+input, select { flex: 1; min-width: 0; width: 100%; padding: 0.625rem 0.75rem; border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 0.25rem; background: #0e0e10; color: inherit; font-size: 1.125rem; }
+button { padding: 0.625rem 1rem; border: 1px solid #fafafa; border-radius: 0.25rem; background: #fafafa;
+  color: #0a0a0b; font: 600 1rem/1.5 system-ui, -apple-system, sans-serif; cursor: pointer; }
+button.quiet { background: none; color: #e8e8ea; border-color: rgba(255, 255, 255, .22); }
+.note { font-size: 0.875rem; color: #8d8d92; }
+.field { display: grid; gap: 0.5rem; }
+[hidden] { display: none !important; }
+button:disabled { opacity: .4; cursor: default; }
+.signup { padding: 0.625rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem;
+  font-weight: 600; text-align: center; text-decoration: none; }
+pre { margin: 0; padding: 0.75rem 1rem; min-height: 3rem; background: #0e0e10; border-radius: 0.25rem;
+  font-size: 0.875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+footer { font-size: 0.875rem; color: #8d8d92; }
+</style></head><body><main><p class=bare>Страница намеренно собрана голой: без файлов стилей, без файлов скриптов, без счётчиков. Она просит подпись у кошелька, поэтому весь её код лежит в этом одном HTML-файле – откройте исходный код страницы и прочитайте.</p><header class=intro><a class=back href=https://banochkin.com/ru/tools/ title=Инструменты>← Инструменты</a><h1>Hyperliquid: из Core в EVM</h1><p>Переведите USDC, USDT0, HYPE, UBTC и любой другой связанный токен из HyperCore в HyperEVM одной подписью кошелька. Работает, когда app.hyperliquid.xyz не пускает ваш адрес.</p></header><section class=tool id=tool data-ui='{"contract":"Контракт токена на EVM","core":"На Core spot","dest":"Получатель (системный адрес токена)","evm":"На EVM","fee":"Комиссия сети списывается с баланса Core в HYPE. Если HYPE нет, перевод USDC, USDT0 или USDE оплачивает её тем же токеном.","native":"нет, HYPE – нативная монета сети","no_answer":"нет ответа, обновите балансы","no_contract":"Контракт токена не отдаёт баланс:","no_reserve":"На системном адресе в HyperEVM не хватает этого токена, чтобы выплатить такую сумму.","none":"На спотовом балансе нет связанных токенов","token":"Токен"}' data-no-wallet="Кошелёк не найден. Откройте страницу во встроенном браузере кошелька." data-loading="Загружаю балансы..." data-ready="Готово. Начните с небольшой тестовой суммы." data-updated="Балансы обновлены." data-error=Ошибка: data-bad-amount="Неверная сумма:" data-bad-address="Неверный адрес:" data-too-much="Сумма больше доступного баланса." data-check="Проверьте запрос в кошельке:" data-sending="Подписано. Отправляю..." data-response=Ответ: data-sent="Транзакция отправлена, жду подтверждения..." data-confirmed=Подтверждено. data-reverted="Транзакция не прошла." data-slow="Подтверждения пока нет. Транзакция ещё может пройти: проверьте балансы через минуту, прежде чем отправлять снова." data-busy="Hyperliquid сейчас ограничивает запросы с вашего адреса. Подождите минуту и попробуйте снова."><button id=connect type=button>Подключить кошелёк</button><dl><dt>Кошелёк</dt><dd id=addr>не подключён</dd></dl><div class=field><label for=token>Токен</label>
+<select id=token data-wallet disabled><option value>–</option></select></div><dl><dt>На Core spot</dt><dd id=core>–</dd><dt>На EVM</dt><dd id=evm>–</dd><dt>Получатель (системный адрес токена)</dt><dd id=dest>–</dd><dt>Контракт токена на EVM</dt><dd id=contract>–</dd></dl><label for=amount>Сумма<span id=unit></span></label><div class=amount><input id=amount inputmode=decimal autocomplete=off>
+<button id=max class=quiet type=button data-wallet disabled>Max</button></div><p class=note>Комиссия сети списывается с баланса Core в HYPE. Если HYPE нет, перевод USDC, USDT0 или USDE оплачивает её тем же токеном.</p><button id=send type=button data-wallet disabled>Подписать и отправить</button>
+<button id=refresh class=quiet type=button data-wallet disabled>Обновить балансы</button><pre id=log>Подключите кошелёк, чтобы начать.</pre></section><a class=signup href=https://link.banochkin.com/hyperliquid title="Ещё нет аккаунта Hyperliquid? Регистрация" target=_blank rel="noopener sponsored">Ещё нет аккаунта Hyperliquid? Регистрация →</a><article class=text><h2 id=что-делает-страница>Что делает страница</h2><p>Спотовый баланс Hyperliquid лежит в HyperCore, а DeFi-приложения и контракты ERC-20 работают в HyperEVM. Токены, связанные с контрактом в HyperEVM, переходят между ними под одним адресом: USDC, USDT0, USDe, USDH, UBTC, UETH, USOL, PURR и многие другие, а также сам HYPE. В официальном приложении для этого есть кнопка. Если приложение не пускает ваш адрес или регион, баланс остаётся вашим: сеть принимает тот же перевод напрямую от кошелька.</p><p>Страница читает ваш спотовый баланс, показывает в нём связанные токены, собирает для выбранного действие <code>sendAsset</code>, просит кошелёк подписать его и отправляет в API Hyperliquid. Токен приходит в HyperEVM на адрес, который подписал перевод.</p><p><code>sendAsset</code> со спота принимается в любом режиме аккаунта, включая unified и portfolio margin.</p><h2 id=как-пользоваться>Как пользоваться</h2><ol><li>Откройте страницу в браузере, где живёт кошелёк: на телефоне это встроенный браузер кошелька (Rabby, MetaMask и другие).</li><li>Нажмите «Подключить кошелёк» и выберите токен. Страница покажет его баланс с обеих сторон, адрес, на который уйдёт перевод, и контракт токена в HyperEVM.</li><li>Сначала введите небольшую сумму и нажмите «Подписать и отправить».</li><li>В окне подписи кошелька сверьте со страницей три поля: destination, token (имя и id, например <code>USDT0:0x25faedc3f054130dbb4e4203aca63567</code>) и сумму.</li><li>Ответ <code>"status": "ok"</code> и выросший баланс на EVM значат, что всё работает. Нажмите Max и отправьте остаток.</li></ol><p>Если кошелёк не показывает токен после перевода, добавьте его по адресу контракта, который указан на странице.</p><h2 id=куда-уходит-перевод>Куда уходит перевод</h2><p>У каждого токена в HyperCore есть системный адрес. Перевод на него – это команда выплатить ту же сумму в HyperEVM отправителю. Адрес состоит из <code>0x20</code>, нулей и индекса токена в шестнадцатеричной записи: у USDT0 индекс 268, поэтому его адрес <code>0x200000000000000000000000000000000000010c</code>. Исключение одно – HYPE, у него <code>0x2222222222222222222222222222222222222222</code>. Страница сама вычисляет адрес по индексу, поля для ввода адреса на ней нет.</p><p>Перед запросом подписи страница проверяет, что на стороне EVM хватает токена на выплату этой суммы.</p><h2 id=usdc-и-usdt0-в-hyperevm>USDC и USDT0 в HyperEVM</h2><p>USDC уходит на <code>0x2000000000000000000000000000000000000000</code> и приходит как нативный USDC от Circle, контракт <code>0xb88339CB7199b77E23DB6E890353E22632Ba630f</code>. Выплачивает его депозитный контракт Circle. Страница берёт USDC со спотового баланса, а на unified-аккаунте он единственный. USDT0 связан со своим контрактом <code>0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb</code>.</p><p>У обоих в HyperEVM 6 знаков после точки, а в HyperCore 8, поэтому страница отправляет не больше 6 знаков.</p><h2 id=с-чем-страница-связывается>С чем страница связывается</h2><p>С двумя хостами и больше ни с чем: <code>api.hyperliquid.xyz</code> – список токенов, балансы и сам перевод, <code>rpc.hyperliquid.xyz</code> – балансы в HyperEVM. В политике безопасности страницы (CSP) перечислены ровно они, поэтому браузер сам блокирует запрос к любому другому хосту и любой скрипт, кроме того, что в исходном коде страницы.</p><p>Приватный ключ и сид-фраза не покидают кошелёк. Страница видит ваш публичный адрес и подпись этого одного перевода.</p></article><footer>© banochkin.com DAO</footer></main><script>// Shared by every Hyperliquid tool on this site; the tool's own code follows below.
+const API = 'https://api.hyperliquid.xyz';
+const EVM_RPC = 'https://rpc.hyperliquid.xyz/evm';
+const EVM_CHAIN = '0x3e7';
+
+const $ = id => document.getElementById(id);
+const M = $('tool').dataset;
+const UI = JSON.parse(M.ui || '{}');
+const log = text => { $('log').textContent = text; };
+let account = null;
+let answered = false; // the network has answered the action of the button being handled
+
+async function post(url, body) {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  // Over its per-address limit the API answers 429 with the body `null`: that is not data.
+  if (res.status === 429) throw new Error(M.busy);
+  const text = await res.text();
+  try { return JSON.parse(text); } catch (e) { throw new Error('HTTP ' + res.status + ': ' + text); }
+}
+
+const info = body => post(API + '/info', body);
+
+async function rpc(method, params) {
+  const out = await post(EVM_RPC, { jsonrpc: '2.0', id: 1, method, params });
+  if (out.error) throw new Error(out.error.message || JSON.stringify(out.error));
+  return out.result;
+}
+
+// A decimal string to an integer of the smallest units, and back. No floats.
+function toUnits(text, decimals) {
+  const [whole, frac = ''] = text.split('.');
+  if (frac.length > decimals) throw new Error(M.badAmount + ' ' + text);
+  return BigInt(whole + frac.padEnd(decimals, '0'));
+}
+
+// The same for a balance the API returned: digits past `decimals` are dropped.
+function balanceUnits(text, decimals) {
+  const [whole, frac = ''] = text.split('.');
+  return toUnits(whole + '.' + frac.slice(0, decimals), decimals);
+}
+
+function fromUnits(units, decimals) {
+  const s = units.toString().padStart(decimals + 1, '0');
+  const frac = s.slice(s.length - decimals).replace(/0+$/, '');
+  return s.slice(0, s.length - decimals) + (frac ? '.' + frac : '');
+}
+
+function readAmount(id) {
+  const amount = $(id).value.trim().replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(amount) || !/[1-9]/.test(amount)) throw new Error(M.badAmount + ' ' + amount);
+  return amount;
+}
+
+function readAddress(id) {
+  const address = $(id).value.trim();
+  if (!/^0x[0-9a-fA-F]{40}$/.test(address)) throw new Error(M.badAddress + ' ' + address);
+  return address.toLowerCase();
+}
+
+function splitSignature(sig) {
+  const hex = sig.slice(2);
+  if (hex.length !== 130) throw new Error('Unexpected signature length: ' + hex.length);
+  let v = parseInt(hex.slice(128, 130), 16);
+  if (v < 27) v += 27;
+  return { r: '0x' + hex.slice(0, 64), s: '0x' + hex.slice(64, 128), v };
+}
+
+// The EIP-712 request the official Python SDK builds for a user-signed action
+// (sign_user_signed_action): `fields` is the SDK's type list for that action,
+// the message takes those fields from the action.
+function buildTypedData(primaryType, fields, action) {
+  return {
+    domain: {
+      name: 'HyperliquidSignTransaction',
+      version: '1',
+      chainId: parseInt(action.signatureChainId, 16),
+      verifyingContract: '0x0000000000000000000000000000000000000000',
+    },
+    types: {
+      EIP712Domain: [
+        { name: 'name', type: 'string' },
+        { name: 'version', type: 'string' },
+        { name: 'chainId', type: 'uint256' },
+        { name: 'verifyingContract', type: 'address' },
+      ],
+      [primaryType]: fields,
+    },
+    primaryType,
+    message: Object.fromEntries(fields.map(f => [f.name, action[f.name]])),
+  };
+}
+
+// Asks the wallet to sign a user-signed action and posts it to the exchange.
+// `action` carries its type, its own fields and `nonce` or `time` in milliseconds.
+async function signAndSend(primaryType, fields, action) {
+  const signatureChainId = await window.ethereum.request({ method: 'eth_chainId' });
+  const full = { ...action, hyperliquidChain: 'Mainnet', signatureChainId };
+  const typedData = buildTypedData(primaryType, fields, full);
+  const sig = await window.ethereum.request({
+    method: 'eth_signTypedData_v4',
+    params: [account, JSON.stringify(typedData)],
+  });
+  log(M.sending);
+  const out = await post(API + '/exchange', {
+    action: full,
+    nonce: 'nonce' in full ? full.nonce : full.time,
+    signature: splitSignature(sig),
+  });
+  answered = true;
+  log(M.response + '\n' + JSON.stringify(out, null, 2));
+  return out;
+}
+
+// Switches the wallet to HyperEVM, adding the network when the wallet does not know it.
+async function useEvm() {
+  try {
+    await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: EVM_CHAIN }] });
+  } catch (e) {
+    if (e.code !== 4902 && !/unrecognized|not added|unknown/i.test(e.message || '')) throw e;
+    await window.ethereum.request({
+      method: 'wallet_addEthereumChain',
+      params: [{
+        chainId: EVM_CHAIN,
+        chainName: 'HyperEVM',
+        nativeCurrency: { name: 'HYPE', symbol: 'HYPE', decimals: 18 },
+        rpcUrls: ['https://rpc.hyperliquid.xyz/evm'],
+      }],
+    });
+  }
+}
+
+// Sends a HyperEVM transaction from the connected wallet and waits for its receipt.
+async function sendTx(tx) {
+  await useEvm();
+  const hash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: account, ...tx }] });
+  log(M.sent + '\n' + hash);
+  for (let i = 0; i < 40; i++) {
+    await new Promise(r => setTimeout(r, 1500));
+    const receipt = await rpc('eth_getTransactionReceipt', [hash]);
+    if (receipt) {
+      answered = true;
+      log((receipt.status === '0x1' ? M.confirmed : M.reverted) + '\n' + hash);
+      return receipt.status === '0x1';
+    }
+  }
+  answered = true;
+  log(M.slow + '\n' + hash);
+  return false;
+}
+
+// Runs a button's work: one at a time, errors go to the log. Once the network has answered
+// an action, a later error (a balance that did not reload) is added below the answer
+// and never replaces it: the user must not take a sent transfer for a failed one.
+function on(id, work) {
+  $(id).onclick = async () => {
+    $(id).disabled = true;
+    answered = false;
+    try { await work(); } catch (e) {
+      const text = M.error + ' ' + (e.message || e);
+      log(answered ? $('log').textContent + '\n\n' + text : text);
+    }
+    finally { $(id).disabled = false; }
+  };
+}
+
+// Every tool defines refresh(): it loads what the page shows for `account`.
+on('connect', async () => {
+  if (!window.ethereum) throw new Error(M.noWallet);
+  const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+  account = accounts[0].toLowerCase();
+  $('addr').textContent = account;
+  log(M.loading);
+  await refresh();
+  for (const el of document.querySelectorAll('[data-wallet]')) el.disabled = false;
+  log(M.ready);
+});
+
+if ($('refresh')) on('refresh', async () => { log(M.loading); await refresh(); log(M.updated); });
+
+// Any token linked to HyperEVM, from the HyperCore spot balance to the same address on HyperEVM.
+
+// HYPE has no ERC-20 contract: it is HyperEVM's native coin and has its own system address.
+const HYPE = 150;
+const HYPE_SYSTEM_ADDRESS = '0x2222222222222222222222222222222222222222';
+
+// For USDC spotMeta names Circle's CoreDepositWallet. That contract holds the native USDC
+// and pays it out, so the balance is read from the USDC contract itself.
+const USDC = 0;
+const NATIVE_USDC = '0xb88339cb7199b77e23db6e890353e22632ba630f';
+
+// The fee of a transfer is taken in HYPE. Without HYPE on the balance it is taken in the token
+// being sent if that is USDC, USDE or USDT0, so Max leaves 0.01 of it.
+const PAYS_ITS_OWN_FEE = [USDC, 235, 268];
+const ENOUGH_HYPE = 100000n; // 0.001 HYPE in units of 8 decimals
+
+// The SDK's SEND_ASSET_SIGN_TYPES.
+const SEND_ASSET = [
+  { name: 'hyperliquidChain', type: 'string' },
+  { name: 'destination', type: 'string' },
+  { name: 'sourceDex', type: 'string' },
+  { name: 'destinationDex', type: 'string' },
+  { name: 'token', type: 'string' },
+  { name: 'amount', type: 'string' },
+  { name: 'fromSubAccount', type: 'string' },
+  { name: 'nonce', type: 'uint64' },
+];
+
+let meta = null;
+let tokens = []; // linked tokens the account holds
+
+// 0x20, zeros, then the token index in big-endian: token 268 is 0x2000…010c.
+function systemAddress(index) {
+  return index === HYPE ? HYPE_SYSTEM_ADDRESS : '0x20' + index.toString(16).padStart(38, '0');
+}
+
+function describe(token, balance) {
+  // Under portfolio margin a hold can be negative: the amount the account could borrow.
+  // Only the account's own tokens are offered, so such a hold counts as none.
+  const hold = balance.hold.startsWith('-') ? '0' : balance.hold;
+  const native = token.index === HYPE;
+  const evmDecimals = native ? 18 : token.weiDecimals + token.evmContract.evm_extra_wei_decimals;
+  // Core can keep more digits than the contract (USDC: 8 and 6). Only digits both sides have are sent.
+  const decimals = Math.min(token.weiDecimals, evmDecimals);
+  const available = balanceUnits(balance.total, decimals) - holdUnits(hold, decimals);
+  const system = systemAddress(token.index);
+  return {
+    name: token.name,
+    index: token.index,
+    id: token.name + ':' + token.tokenId,
+    total: balance.total,
+    hold,
+    available,
+    decimals,
+    evmDecimals,
+    system,
+    contract: native ? null : token.index === USDC ? NATIVE_USDC : token.evmContract.address,
+    // Who pays the token out on HyperEVM.
+    payer: token.index === USDC ? token.evmContract.address : system,
+  };
+}
+
+// A hold is rounded up where the balance is rounded down: the difference is always free to send.
+function holdUnits(text, decimals) {
+  const units = balanceUnits(text, decimals);
+  const dropped = (text.split('.')[1] || '').slice(decimals);
+  return /[1-9]/.test(dropped) ? units + 1n : units;
+}
+
+async function evmBalance(token, address) {
+  if (!token.contract) return BigInt(await rpc('eth_getBalance', [address, 'latest']));
+  const data = '0x70a08231' + address.slice(2).padStart(64, '0'); // balanceOf(address)
+  const out = await rpc('eth_call', [{ to: token.contract, data }, 'latest']);
+  if (!/^0x[0-9a-fA-F]{64}$/.test(out)) throw new Error(UI.no_contract + ' ' + token.contract);
+  return BigInt(out);
+}
+
+const picked = () => tokens.find(t => String(t.index) === $('token').value);
+
+async function showToken() {
+  const token = picked();
+  for (const id of ['core', 'evm', 'dest', 'contract']) $(id).textContent = '–';
+  $('unit').textContent = token ? ', ' + token.name : '';
+  if (!token) return;
+  $('core').textContent = token.total + (/[1-9]/.test(token.hold) ? ' (hold ' + token.hold + ')' : '');
+  $('dest').textContent = token.system;
+  $('contract').textContent = token.contract || UI.native;
+  // A silent EVM node leaves a dash here: it must not replace the answer to a transfer in the log.
+  let evm = '–';
+  try { evm = fromUnits(await evmBalance(token, account), token.evmDecimals); } catch (e) { evm = UI.no_answer; }
+  if (picked() === token) $('evm').textContent = evm;
+}
+
+async function refresh() {
+  if (!meta) meta = await info({ type: 'spotMeta' });
+  const spot = await info({ type: 'spotClearinghouseState', user: account });
+  const before = $('token').value;
+  tokens = [];
+  for (const balance of spot.balances || []) {
+    const token = meta.tokens.find(t => t.index === balance.token);
+    if (!token || (token.index !== HYPE && !token.evmContract)) continue;
+    if (balance.total.startsWith('-')) continue; // borrowed under portfolio margin
+    const entry = describe(token, balance);
+    // Dust below what the contract can represent is left out, a balance locked in orders is shown.
+    if (entry.available > 0n || /[1-9]/.test(entry.hold)) tokens.push(entry);
+  }
+  const options = tokens.map(t => new Option(t.name + ' – ' + fromUnits(t.available, t.decimals), t.index));
+  $('token').replaceChildren(...(options.length ? options : [new Option(UI.none, '')]));
+  if (tokens.some(t => String(t.index) === before)) $('token').value = before;
+  // The amount was typed for the token that is no longer picked.
+  if ($('token').value !== before) $('amount').value = '';
+  await showToken();
+}
+
+$('token').onchange = () => { $('amount').value = ''; showToken(); };
+
+$('max').onclick = () => {
+  const token = picked();
+  if (!token) return;
+  const hype = tokens.find(t => t.index === HYPE);
+  let units = token.available;
+  if (PAYS_ITS_OWN_FEE.includes(token.index) && (!hype || hype.available < ENOUGH_HYPE)) {
+    units -= toUnits('0.01', token.decimals);
+  }
+  $('amount').value = units > 0n ? fromUnits(units, token.decimals) : '';
+};
+
+on('send', async () => {
+  const token = picked();
+  if (!token) throw new Error(UI.none);
+  const amount = readAmount('amount');
+  if (toUnits(amount, token.decimals) > token.available) throw new Error(M.tooMuch);
+  // The network does not check that the EVM side can pay the token out, so the page does.
+  if (await evmBalance(token, token.payer) < toUnits(amount, token.evmDecimals)) throw new Error(UI.no_reserve);
+  log(M.check + '\n' + amount + ' ' + token.name + ' -> ' + token.system + '\ntoken: ' + token.id);
+  // sendAsset spot -> spot works in every account mode; spotSend is refused on unified accounts.
+  const out = await signAndSend('HyperliquidTransaction:SendAsset', SEND_ASSET, {
+    type: 'sendAsset',
+    destination: token.system,
+    sourceDex: 'spot',
+    destinationDex: 'spot',
+    token: token.id,
+    amount,
+    fromSubAccount: '',
+    nonce: Date.now(),
+  });
+  if (out.status !== 'ok') return;
+  await new Promise(r => setTimeout(r, 2500));
+  // The transfer went through: a failed balance request must not replace its answer with an error.
+  try { await refresh(); } catch (e) { $('core').textContent = $('evm').textContent = UI.no_answer; }
+});
+</script></body></html>

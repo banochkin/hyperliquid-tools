@@ -1,0 +1,4 @@
+test/key.txt
+test/venv/
+test/node_modules/
+test/__pycache__/

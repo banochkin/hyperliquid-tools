@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1.5rem 1rem 3rem; background: #0a0a0b; color: #e8e8ea;
+  font: 1rem/1.5 system-ui, -apple-system, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; display: grid; gap: 1.5rem; }
+a { color: #fafafa; }
+h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; color: #fafafa; }
+h2 { margin: 0; font-size: 1.125rem; line-height: 1.25; color: #fafafa; }
+p, ol, ul { margin: 0; color: #b4b4b9; }
+ol, ul { padding-left: 1.5rem; }
+code, dd, input, select, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+code { font-size: 0.875rem; color: #e8e8ea; overflow-wrap: anywhere; }
+.back { font-size: 0.875rem; }
+.bare { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem;
+  font-size: 0.875rem; color: #c9c9cd; }
+.intro, .text, .tool { display: grid; gap: 0.75rem; }
+.text h2:not(:first-child) { padding-top: 0.75rem; }
+.tool { padding: 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem; }
+dl { margin: 0; display: grid; gap: 0.5rem; }
+dt { font-size: 0.75rem; color: #8d8d92; text-transform: uppercase; letter-spacing: .04em; }
+dd { margin: 0; font-size: 0.875rem; word-break: break-all; }
+label { font-size: 0.875rem; color: #8d8d92; }
+.amount { display: flex; gap: 0.5rem; }
+input, select { flex: 1; min-width: 0; width: 100%; padding: 0.625rem 0.75rem; border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 0.25rem; background: #0e0e10; color: inherit; font-size: 1.125rem; }
+button { padding: 0.625rem 1rem; border: 1px solid #fafafa; border-radius: 0.25rem; background: #fafafa;
+  color: #0a0a0b; font: 600 1rem/1.5 system-ui, -apple-system, sans-serif; cursor: pointer; }
+button.quiet { background: none; color: #e8e8ea; border-color: rgba(255, 255, 255, .22); }
+.note { font-size: 0.875rem; color: #8d8d92; }
+.field { display: grid; gap: 0.5rem; }
+[hidden] { display: none !important; }
+button:disabled { opacity: .4; cursor: default; }
+.signup { padding: 0.625rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem;
+  font-weight: 600; text-align: center; text-decoration: none; }
+pre { margin: 0; padding: 0.75rem 1rem; min-height: 3rem; background: #0e0e10; border-radius: 0.25rem;
+  font-size: 0.875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+footer { font-size: 0.875rem; color: #8d8d92; }

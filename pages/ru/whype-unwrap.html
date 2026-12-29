@@ -1,0 +1,298 @@
+<!doctype html><html lang=ru><head><meta http-equiv=Content-Security-Policy content="default-src 'none'; script-src 'sha256-9qBGESqSFVLdY9M2FEvxKXTXIHv6I3W3zbe/zKuXJPw='; style-src 'sha256-G2SKX1mUDyFk4GZoo38+t2AgLQnkmvA/Cz17yN7Nq3E='; connect-src https://rpc.hyperliquid.xyz; img-src 'self'; base-uri 'none'; form-action 'none'"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>WHYPE в HYPE – banochkin.com DAO</title><meta name=description content="Разверните WHYPE в HYPE или оберните HYPE в WHYPE в сети HyperEVM – один к одному, прямо из кошелька, через официальный контракт."><meta name=robots content="max-image-preview:large"><link rel=canonical href=https://banochkin.com/ru/tools/whype-unwrap/><link rel=alternate hreflang=x-default href=https://banochkin.com/tools/whype-unwrap/><link rel=alternate hreflang=en href=https://banochkin.com/tools/whype-unwrap/><link rel=alternate hreflang=ru href=https://banochkin.com/ru/tools/whype-unwrap/><meta name=theme-color content="#0a0a0b"><meta property="og:type" content="website"><meta property="og:site_name" content="banochkin.com DAO"><meta property="og:title" content="WHYPE в HYPE – banochkin.com DAO"><meta property="og:description" content="Разверните WHYPE в HYPE или оберните HYPE в WHYPE в сети HyperEVM – один к одному, прямо из кошелька, через официальный контракт."><meta property="og:url" content="https://banochkin.com/ru/tools/whype-unwrap/"><meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://banochkin.com/og/ru/tools-whype-unwrap-e0fd974f.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="WHYPE в HYPE"><meta name=twitter:card content="summary_large_image"><meta name=twitter:site content="@banochkincom"><meta name=generator content="meow CMS 2.0.1"><style>* { box-sizing: border-box; }
+body { margin: 0; padding: 1.5rem 1rem 3rem; background: #0a0a0b; color: #e8e8ea;
+  font: 1rem/1.5 system-ui, -apple-system, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; display: grid; gap: 1.5rem; }
+a { color: #fafafa; }
+h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; color: #fafafa; }
+h2 { margin: 0; font-size: 1.125rem; line-height: 1.25; color: #fafafa; }
+p, ol, ul { margin: 0; color: #b4b4b9; }
+ol, ul { padding-left: 1.5rem; }
+code, dd, input, select, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+code { font-size: 0.875rem; color: #e8e8ea; overflow-wrap: anywhere; }
+.back { font-size: 0.875rem; }
+.bare { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem;
+  font-size: 0.875rem; color: #c9c9cd; }
+.intro, .text, .tool { display: grid; gap: 0.75rem; }
+.text h2:not(:first-child) { padding-top: 0.75rem; }
+.tool { padding: 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem; }
+dl { margin: 0; display: grid; gap: 0.5rem; }
+dt { font-size: 0.75rem; color: #8d8d92; text-transform: uppercase; letter-spacing: .04em; }
+dd { margin: 0; font-size: 0.875rem; word-break: break-all; }
+label { font-size: 0.875rem; color: #8d8d92; }
+.amount { display: flex; gap: 0.5rem; }
+input, select { flex: 1; min-width: 0; width: 100%; padding: 0.625rem 0.75rem; border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 0.25rem; background: #0e0e10; color: inherit; font-size: 1.125rem; }
+button { padding: 0.625rem 1rem; border: 1px solid #fafafa; border-radius: 0.25rem; background: #fafafa;
+  color: #0a0a0b; font: 600 1rem/1.5 system-ui, -apple-system, sans-serif; cursor: pointer; }
+button.quiet { background: none; color: #e8e8ea; border-color: rgba(255, 255, 255, .22); }
+.note { font-size: 0.875rem; color: #8d8d92; }
+.field { display: grid; gap: 0.5rem; }
+[hidden] { display: none !important; }
+button:disabled { opacity: .4; cursor: default; }
+.signup { padding: 0.625rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem;
+  font-weight: 600; text-align: center; text-decoration: none; }
+pre { margin: 0; padding: 0.75rem 1rem; min-height: 3rem; background: #0e0e10; border-radius: 0.25rem;
+  font-size: 0.875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+footer { font-size: 0.875rem; color: #8d8d92; }
+</style></head><body><main><p class=bare>Страница намеренно собрана голой: без файлов стилей, без файлов скриптов, без счётчиков. Она просит подпись у кошелька, поэтому весь её код лежит в этом одном HTML-файле – откройте исходный код страницы и прочитайте.</p><header class=intro><a class=back href=https://banochkin.com/ru/tools/ title=Инструменты>← Инструменты</a><h1>WHYPE в HYPE</h1><p>Разверните WHYPE в HYPE или оберните HYPE в WHYPE в сети HyperEVM – один к одному, прямо из кошелька, через официальный контракт.</p></header><section class=tool id=tool data-ui='{"contract":"Контракт WHYPE","fee":"Газ по текущей цене: около {gas} HYPE","hype":"HYPE в HyperEVM (из него платится газ)","no_gas":"Не хватает HYPE в HyperEVM на газ: нужно {gas} HYPE сверх суммы. Для обёртки нажмите Max: он оставит запас.","no_hype":"На этом адресе нет HYPE в HyperEVM.","reserved":"Max оставляет на газ {gas} HYPE: хватит на эту обёртку и на обратный обмен.","unwrap":"Развернуть в HYPE","unwrap_label":"Сколько WHYPE развернуть","whype":"WHYPE в HyperEVM","wrap":"Обернуть в WHYPE","wrap_label":"Сколько HYPE обернуть"}' data-no-wallet="Кошелёк не найден. Откройте страницу во встроенном браузере кошелька." data-loading="Загружаю балансы..." data-ready="Готово. Начните с небольшой тестовой суммы." data-updated="Балансы обновлены." data-error=Ошибка: data-bad-amount="Неверная сумма:" data-bad-address="Неверный адрес:" data-too-much="Сумма больше доступного баланса." data-check="Проверьте запрос в кошельке:" data-sending="Подписано. Отправляю..." data-response=Ответ: data-sent="Транзакция отправлена, жду подтверждения..." data-confirmed=Подтверждено. data-reverted="Транзакция не прошла." data-slow="Подтверждения пока нет. Транзакция ещё может пройти: проверьте балансы через минуту, прежде чем отправлять снова." data-busy="Hyperliquid сейчас ограничивает запросы с вашего адреса. Подождите минуту и попробуйте снова."><button id=connect type=button>Подключить кошелёк</button><dl><dt>Кошелёк</dt><dd id=addr>не подключён</dd><dt>WHYPE в HyperEVM</dt><dd id=whype>–</dd><dt>HYPE в HyperEVM (из него платится газ)</dt><dd id=hype>–</dd><dt>Контракт WHYPE</dt><dd id=contract></dd></dl><div class=field><label for=unwrap-amount>Сколько WHYPE развернуть</label><div class=amount><input id=unwrap-amount inputmode=decimal autocomplete=off value=0.01>
+<button id=unwrap-max class=quiet type=button data-wallet disabled>Max</button></div><button id=unwrap type=button data-wallet disabled>Развернуть в HYPE</button></div><div class=field><label for=wrap-amount>Сколько HYPE обернуть</label><div class=amount><input id=wrap-amount inputmode=decimal autocomplete=off value=0.01>
+<button id=wrap-max class=quiet type=button data-wallet disabled>Max</button></div><button id=wrap type=button data-wallet disabled>Обернуть в WHYPE</button></div><button id=refresh class=quiet type=button data-wallet disabled>Обновить балансы</button><pre id=log>Подключите кошелёк, чтобы начать.</pre></section><a class=signup href=https://link.banochkin.com/hyperliquid title="Ещё нет аккаунта Hyperliquid? Регистрация" target=_blank rel="noopener sponsored">Ещё нет аккаунта Hyperliquid? Регистрация →</a><article class=text><h2 id=что-делает-страница>Что делает страница</h2><p>HYPE в HyperEVM – нативная монета: ею платят за газ, и это не токен ERC-20. WHYPE – тот же HYPE в виде ERC-20, для контрактов, которые работают только с токенами. Один WHYPE всегда равен одному HYPE: обёрнутая монета лежит в контракте WHYPE и возвращается, когда вы её разворачиваете.</p><p>Страница вызывает этот контракт прямо из вашего кошелька:</p><ul><li><strong>Развернуть</strong> – вызов <code>withdraw</code> с вашей суммой. Контракт сжигает WHYPE и отправляет столько же HYPE на ваш адрес.</li><li><strong>Обернуть</strong> – вызов <code>deposit</code>, к которому приложен ваш HYPE. Контракт зачисляет столько же WHYPE на ваш адрес.</li></ul><p>Адрес контракта – <code>0x5555555555555555555555555555555555555555</code>, это канонический контракт из <a href=https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm/wrapped-hype>документации Hyperliquid</a>. Он неизменяемый, а исходный код у него тот же, что у wrapped ETH в Ethereum, отличаются только название и тикер. Здесь нет обмена по курсу и проскальзывания, комиссии контракт не берёт: вы платите только за газ. Approve тоже не нужен.</p><p>Если app.hyperliquid.xyz не пускает ваш адрес или регион, всё это продолжает работать: оба действия – обычные транзакции HyperEVM, их подписывает и отправляет ваш кошелёк.</p><h2 id=как-пользоваться>Как пользоваться</h2><ol><li>Откройте страницу в браузере, где живёт кошелёк: на телефоне это встроенный браузер кошелька (Rabby, MetaMask и другие).</li><li>Нажмите «Подключить кошелёк». Страница покажет ваши WHYPE и HYPE в HyperEVM.</li><li>Чтобы превратить WHYPE в HYPE, оставьте в первом поле 0.01 и нажмите «Развернуть в HYPE». Для обратного обмена есть второе поле и кнопка «Обернуть в WHYPE».</li><li>Кошелёк переключится на HyperEVM (chain ID 999) или предложит добавить эту сеть. Сверьте транзакцию в кошельке с логом: контракт <code>0x5555…5555</code> и сумму.</li><li>Когда в логе появится «Подтверждено», балансы обновятся. Нажмите Max и переведите остаток.</li></ol><p>Газ оплачивается в HYPE, поэтому, чтобы развернуть WHYPE, на адресе нужно и немного HYPE. Если весь ваш HYPE лежит в HyperCore, переведите часть через <a href=https://banochkin.com/ru/tools/hype-core-to-evm/>HYPE: из Core в EVM</a>.</p><p>Max для WHYPE – это весь баланс. Max для HYPE оставляет запас на газ: страница спрашивает у сети, сколько газа нужно на обёртку и какая у него цена, оставляет столько, чтобы хватило на неё и на обратный обмен, и пишет эту сумму в лог.</p><h2 id=с-чем-страница-связывается>С чем страница связывается</h2><p>С одним хостом и больше ни с чем: <code>rpc.hyperliquid.xyz</code> – это собственный узел HyperEVM от Hyperliquid, оттуда берутся балансы, газ и подтверждения. В политике безопасности страницы (CSP) указан только он, поэтому браузер сам блокирует запрос к любому другому хосту и любой скрипт, кроме того, что в исходном коде страницы.</p><p>Приватный ключ и сид-фраза не покидают кошелёк. Страница видит ваш публичный адрес и хеш транзакции, которую отправил кошелёк.</p></article><footer>© banochkin.com DAO</footer></main><script>// Shared by every Hyperliquid tool on this site; the tool's own code follows below.
+const API = 'https://api.hyperliquid.xyz';
+const EVM_RPC = 'https://rpc.hyperliquid.xyz/evm';
+const EVM_CHAIN = '0x3e7';
+
+const $ = id => document.getElementById(id);
+const M = $('tool').dataset;
+const UI = JSON.parse(M.ui || '{}');
+const log = text => { $('log').textContent = text; };
+let account = null;
+let answered = false; // the network has answered the action of the button being handled
+
+async function post(url, body) {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  // Over its per-address limit the API answers 429 with the body `null`: that is not data.
+  if (res.status === 429) throw new Error(M.busy);
+  const text = await res.text();
+  try { return JSON.parse(text); } catch (e) { throw new Error('HTTP ' + res.status + ': ' + text); }
+}
+
+const info = body => post(API + '/info', body);
+
+async function rpc(method, params) {
+  const out = await post(EVM_RPC, { jsonrpc: '2.0', id: 1, method, params });
+  if (out.error) throw new Error(out.error.message || JSON.stringify(out.error));
+  return out.result;
+}
+
+// A decimal string to an integer of the smallest units, and back. No floats.
+function toUnits(text, decimals) {
+  const [whole, frac = ''] = text.split('.');
+  if (frac.length > decimals) throw new Error(M.badAmount + ' ' + text);
+  return BigInt(whole + frac.padEnd(decimals, '0'));
+}
+
+// The same for a balance the API returned: digits past `decimals` are dropped.
+function balanceUnits(text, decimals) {
+  const [whole, frac = ''] = text.split('.');
+  return toUnits(whole + '.' + frac.slice(0, decimals), decimals);
+}
+
+function fromUnits(units, decimals) {
+  const s = units.toString().padStart(decimals + 1, '0');
+  const frac = s.slice(s.length - decimals).replace(/0+$/, '');
+  return s.slice(0, s.length - decimals) + (frac ? '.' + frac : '');
+}
+
+function readAmount(id) {
+  const amount = $(id).value.trim().replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(amount) || !/[1-9]/.test(amount)) throw new Error(M.badAmount + ' ' + amount);
+  return amount;
+}
+
+function readAddress(id) {
+  const address = $(id).value.trim();
+  if (!/^0x[0-9a-fA-F]{40}$/.test(address)) throw new Error(M.badAddress + ' ' + address);
+  return address.toLowerCase();
+}
+
+function splitSignature(sig) {
+  const hex = sig.slice(2);
+  if (hex.length !== 130) throw new Error('Unexpected signature length: ' + hex.length);
+  let v = parseInt(hex.slice(128, 130), 16);
+  if (v < 27) v += 27;
+  return { r: '0x' + hex.slice(0, 64), s: '0x' + hex.slice(64, 128), v };
+}
+
+// The EIP-712 request the official Python SDK builds for a user-signed action
+// (sign_user_signed_action): `fields` is the SDK's type list for that action,
+// the message takes those fields from the action.
+function buildTypedData(primaryType, fields, action) {
+  return {
+    domain: {
+      name: 'HyperliquidSignTransaction',
+      version: '1',
+      chainId: parseInt(action.signatureChainId, 16),
+      verifyingContract: '0x0000000000000000000000000000000000000000',
+    },
+    types: {
+      EIP712Domain: [
+        { name: 'name', type: 'string' },
+        { name: 'version', type: 'string' },
+        { name: 'chainId', type: 'uint256' },
+        { name: 'verifyingContract', type: 'address' },
+      ],
+      [primaryType]: fields,
+    },
+    primaryType,
+    message: Object.fromEntries(fields.map(f => [f.name, action[f.name]])),
+  };
+}
+
+// Asks the wallet to sign a user-signed action and posts it to the exchange.
+// `action` carries its type, its own fields and `nonce` or `time` in milliseconds.
+async function signAndSend(primaryType, fields, action) {
+  const signatureChainId = await window.ethereum.request({ method: 'eth_chainId' });
+  const full = { ...action, hyperliquidChain: 'Mainnet', signatureChainId };
+  const typedData = buildTypedData(primaryType, fields, full);
+  const sig = await window.ethereum.request({
+    method: 'eth_signTypedData_v4',
+    params: [account, JSON.stringify(typedData)],
+  });
+  log(M.sending);
+  const out = await post(API + '/exchange', {
+    action: full,
+    nonce: 'nonce' in full ? full.nonce : full.time,
+    signature: splitSignature(sig),
+  });
+  answered = true;
+  log(M.response + '\n' + JSON.stringify(out, null, 2));
+  return out;
+}
+
+// Switches the wallet to HyperEVM, adding the network when the wallet does not know it.
+async function useEvm() {
+  try {
+    await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: EVM_CHAIN }] });
+  } catch (e) {
+    if (e.code !== 4902 && !/unrecognized|not added|unknown/i.test(e.message || '')) throw e;
+    await window.ethereum.request({
+      method: 'wallet_addEthereumChain',
+      params: [{
+        chainId: EVM_CHAIN,
+        chainName: 'HyperEVM',
+        nativeCurrency: { name: 'HYPE', symbol: 'HYPE', decimals: 18 },
+        rpcUrls: ['https://rpc.hyperliquid.xyz/evm'],
+      }],
+    });
+  }
+}
+
+// Sends a HyperEVM transaction from the connected wallet and waits for its receipt.
+async function sendTx(tx) {
+  await useEvm();
+  const hash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: account, ...tx }] });
+  log(M.sent + '\n' + hash);
+  for (let i = 0; i < 40; i++) {
+    await new Promise(r => setTimeout(r, 1500));
+    const receipt = await rpc('eth_getTransactionReceipt', [hash]);
+    if (receipt) {
+      answered = true;
+      log((receipt.status === '0x1' ? M.confirmed : M.reverted) + '\n' + hash);
+      return receipt.status === '0x1';
+    }
+  }
+  answered = true;
+  log(M.slow + '\n' + hash);
+  return false;
+}
+
+// Runs a button's work: one at a time, errors go to the log. Once the network has answered
+// an action, a later error (a balance that did not reload) is added below the answer
+// and never replaces it: the user must not take a sent transfer for a failed one.
+function on(id, work) {
+  $(id).onclick = async () => {
+    $(id).disabled = true;
+    answered = false;
+    try { await work(); } catch (e) {
+      const text = M.error + ' ' + (e.message || e);
+      log(answered ? $('log').textContent + '\n\n' + text : text);
+    }
+    finally { $(id).disabled = false; }
+  };
+}
+
+// Every tool defines refresh(): it loads what the page shows for `account`.
+on('connect', async () => {
+  if (!window.ethereum) throw new Error(M.noWallet);
+  const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+  account = accounts[0].toLowerCase();
+  $('addr').textContent = account;
+  log(M.loading);
+  await refresh();
+  for (const el of document.querySelectorAll('[data-wallet]')) el.disabled = false;
+  log(M.ready);
+});
+
+if ($('refresh')) on('refresh', async () => { log(M.loading); await refresh(); log(M.updated); });
+
+// WHYPE to HYPE and back on HyperEVM, through the canonical WHYPE contract.
+// The address is in the Hyperliquid docs: for-developers/hyperevm/wrapped-hype
+const WHYPE = '0x5555555555555555555555555555555555555555';
+const DECIMALS = 18; // both HYPE on HyperEVM and WHYPE
+
+// The first four bytes of keccak256 of each function's signature.
+const BALANCE_OF = '0x70a08231'; // balanceOf(address)
+const WITHDRAW = '0x2e1a7d4d';   // withdraw(uint256)
+const DEPOSIT = '0xd0e30db0';    // deposit()
+
+// Room for the fee: the wallet sets the final price itself and may bid above the current
+// one, so count twice the price plus a 5 gwei tip.
+const TIP = 5000000000n;
+
+const hex = n => '0x' + n.toString(16);
+const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+
+const unwrapTx = units => ({ to: WHYPE, value: '0x0', data: WITHDRAW + units.toString(16).padStart(64, '0') });
+const wrapTx = units => ({ to: WHYPE, value: hex(units), data: DEPOSIT });
+
+const hypeBalance = async () => BigInt(await rpc('eth_getBalance', [account, 'latest']));
+const whypeBalance = async () => BigInt(await rpc('eth_call', [
+  { to: WHYPE, data: BALANCE_OF + account.slice(2).padStart(64, '0') }, 'latest']));
+const estimate = async tx => BigInt(await rpc('eth_estimateGas', [{ from: account, ...tx }]));
+const gasPrice = async () => BigInt(await rpc('eth_gasPrice', []));
+
+$('contract').textContent = WHYPE;
+
+async function refresh() {
+  const [whype, hype] = await Promise.all([whypeBalance(), hypeBalance()]);
+  $('whype').textContent = fromUnits(whype, DECIMALS);
+  $('hype').textContent = fromUnits(hype, DECIMALS);
+}
+
+// Unwrapping can take the whole balance: its gas is paid from HYPE, not from WHYPE.
+on('unwrap-max', async () => { $('unwrap-amount').value = fromUnits(await whypeBalance(), DECIMALS); });
+
+// Wrapping cannot: gas comes out of the same HYPE. An unwrap uses about a third more gas
+// than a wrap, so three times the gas of a wrap pays for this one and for the way back.
+on('wrap-max', async () => {
+  const hype = await hypeBalance();
+  if (hype === 0n) throw new Error(UI.no_hype);
+  const [gas, price] = await Promise.all([estimate(wrapTx(1n)), gasPrice()]);
+  const reserve = 3n * gas * (2n * price + TIP);
+  if (hype <= reserve) throw new Error(fill(UI.no_gas, { gas: fromUnits(reserve, DECIMALS) }));
+  $('wrap-amount').value = fromUnits(hype - reserve, DECIMALS);
+  log(fill(UI.reserved, { gas: fromUnits(reserve, DECIMALS) }));
+});
+
+// Checks that the wallet can pay for the call, shows it in the log and sends it.
+async function submit(tx, title, call) {
+  const hype = await hypeBalance();
+  const value = BigInt(tx.value);
+  if (value > hype) throw new Error(M.tooMuch);
+  // A wrap costs the same gas at any amount, and the node refuses to estimate one that
+  // carries almost the whole balance, so it is estimated with the smallest amount.
+  const [gas, price] = await Promise.all([estimate(value ? wrapTx(1n) : tx), gasPrice()]);
+  const cost = gas * price;
+  if (hype < value + cost) throw new Error(fill(UI.no_gas, { gas: fromUnits(cost, DECIMALS) }));
+  log(M.check + '\n' + title + '\n' + call + '\n' + UI.contract + ': ' + WHYPE
+    + '\n' + fill(UI.fee, { gas: fromUnits(cost, DECIMALS) }));
+  if (await sendTx(tx)) await refresh();
+}
+
+on('unwrap', async () => {
+  const amount = readAmount('unwrap-amount');
+  const units = toUnits(amount, DECIMALS);
+  if (units > await whypeBalance()) throw new Error(M.tooMuch);
+  await submit(unwrapTx(units), amount + ' WHYPE -> ' + amount + ' HYPE', 'withdraw(' + units + ')');
+});
+
+on('wrap', async () => {
+  const amount = readAmount('wrap-amount');
+  const units = toUnits(amount, DECIMALS);
+  await submit(wrapTx(units), amount + ' HYPE -> ' + amount + ' WHYPE', 'deposit(), value ' + amount + ' HYPE');
+});
+</script></body></html>

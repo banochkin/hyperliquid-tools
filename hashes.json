@@ -1,0 +1,64 @@
+{
+  "style": {
+    "csp": "sha256-G2SKX1mUDyFk4GZoo38+t2AgLQnkmvA/Cz17yN7Nq3E=",
+    "sha256": "1b648a5f59940f2164e06668a37f3eb760202d09e49af03f0b3d7bc8decdab71"
+  },
+  "tools": {
+    "hype-core-to-evm": {
+      "csp": "sha256-7+nG1Sip7UDg4/E7LaeW9VjokKl9kAxCBeVMA9Bm0GY=",
+      "live": {
+        "en": "https://banochkin.com/tools/hype-core-to-evm/",
+        "ru": "https://banochkin.com/ru/tools/hype-core-to-evm/"
+      },
+      "sha256": "efe9c6d528a9ed40e0e3f13b2da796f558e890a97d900c4205e54c03d066d066"
+    },
+    "hyperevm-to-hypercore": {
+      "csp": "sha256-Y6tzTGsHLW3hJsXZZ3gkkX40cdNZUdQjUdYRYwg4fSw=",
+      "live": {
+        "en": "https://banochkin.com/tools/hyperevm-to-hypercore/",
+        "ru": "https://banochkin.com/ru/tools/hyperevm-to-hypercore/"
+      },
+      "sha256": "63ab734c6b072d6de126c5d9677824917e3471d35951d42351d6116308387d2c"
+    },
+    "hyperliquid-core-to-evm": {
+      "csp": "sha256-bxWkNE8XdKwqLGjuatxWSJWNTS7rR5QaTMtviX/6k5Y=",
+      "live": {
+        "en": "https://banochkin.com/tools/hyperliquid-core-to-evm/",
+        "ru": "https://banochkin.com/ru/tools/hyperliquid-core-to-evm/"
+      },
+      "sha256": "6f15a4344f1774ac2a2c68ee6adc5648958d4d2eeb47941a4ccb6f897ffa9396"
+    },
+    "hyperliquid-send": {
+      "csp": "sha256-rp3GW88ID/Ho52aDRLOcILjQ/5Hsww2J+vceGqxJo70=",
+      "live": {
+        "en": "https://banochkin.com/tools/hyperliquid-send/",
+        "ru": "https://banochkin.com/ru/tools/hyperliquid-send/"
+      },
+      "sha256": "ae9dc65bcf080ff1e8e7668344b39c20b8d0ff91ecc30d89faf71e1aac49a3bd"
+    },
+    "hyperliquid-unstake": {
+      "csp": "sha256-eub5SaUkc8PQc3Z+ZkSlcexcybY568nHEniIvTjxUg8=",
+      "live": {
+        "en": "https://banochkin.com/tools/hyperliquid-unstake/",
+        "ru": "https://banochkin.com/ru/tools/hyperliquid-unstake/"
+      },
+      "sha256": "7ae6f949a52473c3d073767e6644a571ec5cc9b639ebc9c7127888bd38f1520f"
+    },
+    "hyperliquid-withdraw-usdc": {
+      "csp": "sha256-JmtQflKHJKx8ZtSsWli7gkN2mmx+Yw9lB7FGTOF3jDs=",
+      "live": {
+        "en": "https://banochkin.com/tools/hyperliquid-withdraw-usdc/",
+        "ru": "https://banochkin.com/ru/tools/hyperliquid-withdraw-usdc/"
+      },
+      "sha256": "266b507e528724ac7c66d4ac5a58bb8243769a6c7e630f6507b1464ce1778c3b"
+    },
+    "whype-unwrap": {
+      "csp": "sha256-9qBGESqSFVLdY9M2FEvxKXTXIHv6I3W3zbe/zKuXJPw=",
+      "live": {
+        "en": "https://banochkin.com/tools/whype-unwrap/",
+        "ru": "https://banochkin.com/ru/tools/whype-unwrap/"
+      },
+      "sha256": "f6a046112a921552dd63d336144bf12974d7207bfa2375b7cdb7bfccab9724fc"
+    }
+  }
+}

@@ -1,0 +1,326 @@
+<!doctype html><html lang=en><head><meta http-equiv=Content-Security-Policy content="default-src 'none'; script-src 'sha256-JmtQflKHJKx8ZtSsWli7gkN2mmx+Yw9lB7FGTOF3jDs='; style-src 'sha256-G2SKX1mUDyFk4GZoo38+t2AgLQnkmvA/Cz17yN7Nq3E='; connect-src https://api.hyperliquid.xyz; img-src 'self'; base-uri 'none'; form-action 'none'"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hyperliquid: withdraw USDC – banochkin.com DAO</title><meta name=description content="Withdraw USDC from Hyperliquid to Arbitrum with one wallet signature. The withdrawal goes straight to the network and works when app.hyperliquid.xyz does not let your address in."><meta name=robots content="max-image-preview:large"><link rel=canonical href=https://banochkin.com/tools/hyperliquid-withdraw-usdc/><link rel=alternate hreflang=x-default href=https://banochkin.com/tools/hyperliquid-withdraw-usdc/><link rel=alternate hreflang=en href=https://banochkin.com/tools/hyperliquid-withdraw-usdc/><link rel=alternate hreflang=ru href=https://banochkin.com/ru/tools/hyperliquid-withdraw-usdc/><meta name=theme-color content="#0a0a0b"><meta property="og:type" content="website"><meta property="og:site_name" content="banochkin.com DAO"><meta property="og:title" content="Hyperliquid: withdraw USDC – banochkin.com DAO"><meta property="og:description" content="Withdraw USDC from Hyperliquid to Arbitrum with one wallet signature. The withdrawal goes straight to the network and works when app.hyperliquid.xyz does not let your address in."><meta property="og:url" content="https://banochkin.com/tools/hyperliquid-withdraw-usdc/"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:image" content="https://banochkin.com/og/en/tools-hyperliquid-withdraw-usdc-4af5f88a.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hyperliquid: withdraw USDC"><meta name=twitter:card content="summary_large_image"><meta name=twitter:site content="@banochkincom"><meta name=generator content="meow CMS 2.0.1"><style>* { box-sizing: border-box; }
+body { margin: 0; padding: 1.5rem 1rem 3rem; background: #0a0a0b; color: #e8e8ea;
+  font: 1rem/1.5 system-ui, -apple-system, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; display: grid; gap: 1.5rem; }
+a { color: #fafafa; }
+h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; color: #fafafa; }
+h2 { margin: 0; font-size: 1.125rem; line-height: 1.25; color: #fafafa; }
+p, ol, ul { margin: 0; color: #b4b4b9; }
+ol, ul { padding-left: 1.5rem; }
+code, dd, input, select, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+code { font-size: 0.875rem; color: #e8e8ea; overflow-wrap: anywhere; }
+.back { font-size: 0.875rem; }
+.bare { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem;
+  font-size: 0.875rem; color: #c9c9cd; }
+.intro, .text, .tool { display: grid; gap: 0.75rem; }
+.text h2:not(:first-child) { padding-top: 0.75rem; }
+.tool { padding: 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem; }
+dl { margin: 0; display: grid; gap: 0.5rem; }
+dt { font-size: 0.75rem; color: #8d8d92; text-transform: uppercase; letter-spacing: .04em; }
+dd { margin: 0; font-size: 0.875rem; word-break: break-all; }
+label { font-size: 0.875rem; color: #8d8d92; }
+.amount { display: flex; gap: 0.5rem; }
+input, select { flex: 1; min-width: 0; width: 100%; padding: 0.625rem 0.75rem; border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 0.25rem; background: #0e0e10; color: inherit; font-size: 1.125rem; }
+button { padding: 0.625rem 1rem; border: 1px solid #fafafa; border-radius: 0.25rem; background: #fafafa;
+  color: #0a0a0b; font: 600 1rem/1.5 system-ui, -apple-system, sans-serif; cursor: pointer; }
+button.quiet { background: none; color: #e8e8ea; border-color: rgba(255, 255, 255, .22); }
+.note { font-size: 0.875rem; color: #8d8d92; }
+.field { display: grid; gap: 0.5rem; }
+[hidden] { display: none !important; }
+button:disabled { opacity: .4; cursor: default; }
+.signup { padding: 0.625rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem;
+  font-weight: 600; text-align: center; text-decoration: none; }
+pre { margin: 0; padding: 0.75rem 1rem; min-height: 3rem; background: #0e0e10; border-radius: 0.25rem;
+  font-size: 0.875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+footer { font-size: 0.875rem; color: #8d8d92; }
+</style></head><body><main><p class=bare>This page is built bare on purpose: no stylesheet files, no script files, no counters. It asks your wallet for a signature, so everything it runs is in this one HTML file – open the page source and read it.</p><header class=intro><a class=back href=https://banochkin.com/tools/ title=Tools>← Tools</a><h1>Hyperliquid: withdraw USDC</h1><p>Withdraw USDC from Hyperliquid to Arbitrum with one wallet signature. The withdrawal goes straight to the network and works when app.hyperliquid.xyz does not let your address in.</p></header><section class=tool id=tool data-ui='{"accepted":"Withdrawal accepted. The USDC arrives on Arbitrum in about five minutes.","arrives":"Arrives on Arbitrum:","available":"Can be withdrawn","destination":"Destination on Arbitrum","fee_note":"The network keeps 1 USDC out of the amount as its withdrawal fee.","mode":"Account mode","move":"Move spot USDC to perps","moved":"Moved. The USDC is on perps and can be withdrawn.","nothing":"There is no free USDC on spot.","portfolio":"Portfolio margin: one USDC balance","small":"The amount has to be above the 1 USDC fee.","spot":"USDC on spot","spot_note":"Withdrawals from this account are paid out of perps. Move the spot USDC there first.","standard":"Standard: spot and perps apart","unified":"Unified: one USDC balance"}' data-no-wallet="No wallet found. Open this page in the wallet's built-in browser." data-loading="Loading balances..." data-ready="Ready. Start with a small test amount." data-updated="Balances updated." data-error=Error: data-bad-amount="Bad amount:" data-bad-address="Bad address:" data-too-much="The amount is above the available balance." data-check="Check the request in the wallet:" data-sending="Signed. Sending..." data-response=Response: data-sent="Transaction sent, waiting for it to confirm..." data-confirmed=Confirmed. data-reverted="The transaction failed." data-slow="No confirmation yet. The transaction may still go through: check the balances in a minute before sending again." data-busy="Hyperliquid is limiting requests from your address right now. Wait a minute and try again."><button id=connect type=button>Connect wallet</button><dl><dt>Wallet</dt><dd id=addr>not connected</dd><dt>Account mode</dt><dd id=mode>–</dd><dt>Can be withdrawn</dt><dd id=available>–</dd></dl><div id=spot-box hidden><div class=field><dl><dt>USDC on spot</dt><dd id=spot>–</dd></dl><p class=note>Withdrawals from this account are paid out of perps. Move the spot USDC there first.</p><button id=move class=quiet type=button data-wallet disabled>Move spot USDC to perps</button></div></div><label for=dest>Destination on Arbitrum</label>
+<input id=dest autocomplete=off autocapitalize=off spellcheck=false placeholder=0x…>
+<label for=amount>Amount, USDC</label><div class=amount><input id=amount inputmode=decimal autocomplete=off value=2>
+<button id=max class=quiet type=button data-wallet disabled>Max</button></div><p class=note>The network keeps 1 USDC out of the amount as its withdrawal fee.</p><button id=send type=button data-wallet disabled>Sign and send</button>
+<button id=refresh class=quiet type=button data-wallet disabled>Refresh balances</button><pre id=log>Connect the wallet to start.</pre></section><a class=signup href=https://link.banochkin.com/hyperliquid title="No Hyperliquid account yet? Sign up" target=_blank rel="noopener sponsored">No Hyperliquid account yet? Sign up →</a><article class=text><h2 id=what-it-does>What it does</h2><p>A Hyperliquid withdrawal is one signed message. The wallet signs the amount and the address, the validators check the signature and pay out USDC from the bridge on Arbitrum. The official app has a button for it. When the app refuses your address or your region, the balance is still yours: the network accepts the same withdrawal straight from your wallet.</p><p>This page builds that message, a <code>withdraw3</code> action, asks your wallet to sign it and posts it to the Hyperliquid API. You sign no Arbitrum transaction, so you need no ETH for gas.</p><p>It works with unified, portfolio margin and standard accounts. In the first two USDC is one balance, and the withdrawal comes out of it. In a standard account it comes out of perps: if you hold USDC on spot, the page shows it with a button that moves it to perps first.</p><h2 id=how-to-use-it>How to use it</h2><ol><li>Open this page in the browser where your wallet lives: on a phone that is the wallet&rsquo;s built-in browser (Rabby, MetaMask and others).</li><li>Press Connect wallet. The page shows your account mode and how much USDC can be withdrawn.</li><li>Check the destination. Your own address is filled in; you can paste another Arbitrum address.</li><li>Leave 2 in the amount and press Sign and send. In the wallet&rsquo;s signing window check two fields: destination and amount.</li><li>The answer <code>"status": "ok"</code> means the withdrawal is accepted. Of 2 USDC, 1 arrives: the network&rsquo;s fee is 1 USDC per withdrawal, whatever the amount.</li><li>When the test has arrived, press Max and withdraw the rest.</li></ol><p>The Hyperliquid docs put a withdrawal at about five minutes.</p><h2 id=what-the-page-talks-to>What the page talks to</h2><p>One host: <code>api.hyperliquid.xyz</code>, for balances and the withdrawal. The page&rsquo;s content security policy lists only this host, so the browser itself blocks a request to any other host and any script that is not the one in the page source.</p><p>Your private key and seed phrase never leave the wallet. The page sees your public address and the signature of what you approve.</p></article><footer>© banochkin.com DAO</footer></main><script>// Shared by every Hyperliquid tool on this site; the tool's own code follows below.
+const API = 'https://api.hyperliquid.xyz';
+const EVM_RPC = 'https://rpc.hyperliquid.xyz/evm';
+const EVM_CHAIN = '0x3e7';
+
+const $ = id => document.getElementById(id);
+const M = $('tool').dataset;
+const UI = JSON.parse(M.ui || '{}');
+const log = text => { $('log').textContent = text; };
+let account = null;
+let answered = false; // the network has answered the action of the button being handled
+
+async function post(url, body) {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  // Over its per-address limit the API answers 429 with the body `null`: that is not data.
+  if (res.status === 429) throw new Error(M.busy);
+  const text = await res.text();
+  try { return JSON.parse(text); } catch (e) { throw new Error('HTTP ' + res.status + ': ' + text); }
+}
+
+const info = body => post(API + '/info', body);
+
+async function rpc(method, params) {
+  const out = await post(EVM_RPC, { jsonrpc: '2.0', id: 1, method, params });
+  if (out.error) throw new Error(out.error.message || JSON.stringify(out.error));
+  return out.result;
+}
+
+// A decimal string to an integer of the smallest units, and back. No floats.
+function toUnits(text, decimals) {
+  const [whole, frac = ''] = text.split('.');
+  if (frac.length > decimals) throw new Error(M.badAmount + ' ' + text);
+  return BigInt(whole + frac.padEnd(decimals, '0'));
+}
+
+// The same for a balance the API returned: digits past `decimals` are dropped.
+function balanceUnits(text, decimals) {
+  const [whole, frac = ''] = text.split('.');
+  return toUnits(whole + '.' + frac.slice(0, decimals), decimals);
+}
+
+function fromUnits(units, decimals) {
+  const s = units.toString().padStart(decimals + 1, '0');
+  const frac = s.slice(s.length - decimals).replace(/0+$/, '');
+  return s.slice(0, s.length - decimals) + (frac ? '.' + frac : '');
+}
+
+function readAmount(id) {
+  const amount = $(id).value.trim().replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(amount) || !/[1-9]/.test(amount)) throw new Error(M.badAmount + ' ' + amount);
+  return amount;
+}
+
+function readAddress(id) {
+  const address = $(id).value.trim();
+  if (!/^0x[0-9a-fA-F]{40}$/.test(address)) throw new Error(M.badAddress + ' ' + address);
+  return address.toLowerCase();
+}
+
+function splitSignature(sig) {
+  const hex = sig.slice(2);
+  if (hex.length !== 130) throw new Error('Unexpected signature length: ' + hex.length);
+  let v = parseInt(hex.slice(128, 130), 16);
+  if (v < 27) v += 27;
+  return { r: '0x' + hex.slice(0, 64), s: '0x' + hex.slice(64, 128), v };
+}
+
+// The EIP-712 request the official Python SDK builds for a user-signed action
+// (sign_user_signed_action): `fields` is the SDK's type list for that action,
+// the message takes those fields from the action.
+function buildTypedData(primaryType, fields, action) {
+  return {
+    domain: {
+      name: 'HyperliquidSignTransaction',
+      version: '1',
+      chainId: parseInt(action.signatureChainId, 16),
+      verifyingContract: '0x0000000000000000000000000000000000000000',
+    },
+    types: {
+      EIP712Domain: [
+        { name: 'name', type: 'string' },
+        { name: 'version', type: 'string' },
+        { name: 'chainId', type: 'uint256' },
+        { name: 'verifyingContract', type: 'address' },
+      ],
+      [primaryType]: fields,
+    },
+    primaryType,
+    message: Object.fromEntries(fields.map(f => [f.name, action[f.name]])),
+  };
+}
+
+// Asks the wallet to sign a user-signed action and posts it to the exchange.
+// `action` carries its type, its own fields and `nonce` or `time` in milliseconds.
+async function signAndSend(primaryType, fields, action) {
+  const signatureChainId = await window.ethereum.request({ method: 'eth_chainId' });
+  const full = { ...action, hyperliquidChain: 'Mainnet', signatureChainId };
+  const typedData = buildTypedData(primaryType, fields, full);
+  const sig = await window.ethereum.request({
+    method: 'eth_signTypedData_v4',
+    params: [account, JSON.stringify(typedData)],
+  });
+  log(M.sending);
+  const out = await post(API + '/exchange', {
+    action: full,
+    nonce: 'nonce' in full ? full.nonce : full.time,
+    signature: splitSignature(sig),
+  });
+  answered = true;
+  log(M.response + '\n' + JSON.stringify(out, null, 2));
+  return out;
+}
+
+// Switches the wallet to HyperEVM, adding the network when the wallet does not know it.
+async function useEvm() {
+  try {
+    await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: EVM_CHAIN }] });
+  } catch (e) {
+    if (e.code !== 4902 && !/unrecognized|not added|unknown/i.test(e.message || '')) throw e;
+    await window.ethereum.request({
+      method: 'wallet_addEthereumChain',
+      params: [{
+        chainId: EVM_CHAIN,
+        chainName: 'HyperEVM',
+        nativeCurrency: { name: 'HYPE', symbol: 'HYPE', decimals: 18 },
+        rpcUrls: ['https://rpc.hyperliquid.xyz/evm'],
+      }],
+    });
+  }
+}
+
+// Sends a HyperEVM transaction from the connected wallet and waits for its receipt.
+async function sendTx(tx) {
+  await useEvm();
+  const hash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: account, ...tx }] });
+  log(M.sent + '\n' + hash);
+  for (let i = 0; i < 40; i++) {
+    await new Promise(r => setTimeout(r, 1500));
+    const receipt = await rpc('eth_getTransactionReceipt', [hash]);
+    if (receipt) {
+      answered = true;
+      log((receipt.status === '0x1' ? M.confirmed : M.reverted) + '\n' + hash);
+      return receipt.status === '0x1';
+    }
+  }
+  answered = true;
+  log(M.slow + '\n' + hash);
+  return false;
+}
+
+// Runs a button's work: one at a time, errors go to the log. Once the network has answered
+// an action, a later error (a balance that did not reload) is added below the answer
+// and never replaces it: the user must not take a sent transfer for a failed one.
+function on(id, work) {
+  $(id).onclick = async () => {
+    $(id).disabled = true;
+    answered = false;
+    try { await work(); } catch (e) {
+      const text = M.error + ' ' + (e.message || e);
+      log(answered ? $('log').textContent + '\n\n' + text : text);
+    }
+    finally { $(id).disabled = false; }
+  };
+}
+
+// Every tool defines refresh(): it loads what the page shows for `account`.
+on('connect', async () => {
+  if (!window.ethereum) throw new Error(M.noWallet);
+  const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+  account = accounts[0].toLowerCase();
+  $('addr').textContent = account;
+  log(M.loading);
+  await refresh();
+  for (const el of document.querySelectorAll('[data-wallet]')) el.disabled = false;
+  log(M.ready);
+});
+
+if ($('refresh')) on('refresh', async () => { log(M.loading); await refresh(); log(M.updated); });
+
+// USDC from Hyperliquid to an Arbitrum address: the SDK's withdraw_from_bridge.
+const USDC_TOKEN = 'USDC:0x6d1e7cde53ba9467b783cb7c530ce054';
+const DECIMALS = 6;
+const FEE = toUnits('1', DECIMALS); // the bridge keeps 1 USDC out of the amount signed
+
+// The SDK's WITHDRAW_SIGN_TYPES.
+const WITHDRAW = [
+  { name: 'hyperliquidChain', type: 'string' },
+  { name: 'destination', type: 'string' },
+  { name: 'amount', type: 'string' },
+  { name: 'time', type: 'uint64' },
+];
+
+// The SDK's SEND_ASSET_SIGN_TYPES.
+const SEND_ASSET = [
+  { name: 'hyperliquidChain', type: 'string' },
+  { name: 'destination', type: 'string' },
+  { name: 'sourceDex', type: 'string' },
+  { name: 'destinationDex', type: 'string' },
+  { name: 'token', type: 'string' },
+  { name: 'amount', type: 'string' },
+  { name: 'fromSubAccount', type: 'string' },
+  { name: 'nonce', type: 'uint64' },
+];
+
+let available = 0n; // what withdraw3 can take, in units of 0.000001 USDC
+let spotOnly = 0n;  // USDC a standard account has to move to perps first
+let filled = '';    // the address the page itself put into the destination
+
+// Spot USDC that is not on hold. A portfolio margin account can have a negative
+// total (a loan) or a negative hold (room to borrow): only its own USDC counts here.
+function freeSpot(spot) {
+  const usdc = (spot.balances || []).find(b => b.coin === 'USDC');
+  if (!usdc) return 0n;
+  const total = balanceUnits(usdc.total, DECIMALS);
+  const hold = balanceUnits(usdc.hold, DECIMALS);
+  const free = hold > 0n ? total - hold : total;
+  return free > 0n ? free : 0n;
+}
+
+async function refresh() {
+  const [mode, perps, spot] = await Promise.all([
+    info({ type: 'userAbstraction', user: account }),
+    info({ type: 'clearinghouseState', user: account }),
+    info({ type: 'spotClearinghouseState', user: account }),
+  ]);
+  // Unified and portfolio margin accounts have one USDC balance and the API reports it
+  // as spot. In the other modes withdraw3 takes from perps, and spot is a separate pocket.
+  const single = mode === 'unifiedAccount' || mode === 'portfolioMargin';
+  const free = freeSpot(spot);
+  available = single ? free : balanceUnits(perps.withdrawable, DECIMALS);
+  spotOnly = single ? 0n : free;
+  $('mode').textContent = { unifiedAccount: UI.unified, portfolioMargin: UI.portfolio }[mode] || UI.standard;
+  $('available').textContent = fromUnits(available, DECIMALS) + ' USDC';
+  $('spot').textContent = fromUnits(spotOnly, DECIMALS) + ' USDC';
+  $('spot-box').hidden = spotOnly === 0n;
+  // Follow a change of account in the wallet, but never overwrite what the user typed.
+  if (['', filled].includes($('dest').value.trim())) $('dest').value = filled = account;
+}
+
+// The exchange accepted the action: say what happens next, then show the new balances.
+async function accepted(out, text) {
+  if (out.status !== 'ok') return;
+  $('log').textContent += '\n\n' + text;
+  await new Promise(r => setTimeout(r, 2500));
+  await refresh();
+}
+
+$('max').onclick = () => { $('amount').value = fromUnits(available, DECIMALS); };
+
+on('move', async () => {
+  await refresh();
+  if (spotOnly === 0n) throw new Error(UI.nothing);
+  const amount = fromUnits(spotOnly, DECIMALS);
+  log(M.check + '\n' + amount + ' USDC, spot -> perps\n' + account);
+  await accepted(await signAndSend('HyperliquidTransaction:SendAsset', SEND_ASSET, {
+    type: 'sendAsset',
+    destination: account,
+    sourceDex: 'spot',
+    destinationDex: '',
+    token: USDC_TOKEN,
+    amount,
+    fromSubAccount: '',
+    nonce: Date.now(),
+  }), UI.moved);
+});
+
+on('send', async () => {
+  const units = toUnits(readAmount('amount'), DECIMALS);
+  const destination = readAddress('dest');
+  if (units <= FEE) throw new Error(UI.small);
+  if (units > available) throw new Error(M.tooMuch);
+  const amount = fromUnits(units, DECIMALS);
+  log(M.check + '\n' + amount + ' USDC -> ' + destination + ' (Arbitrum)\n'
+    + UI.arrives + ' ' + fromUnits(units - FEE, DECIMALS) + ' USDC');
+  await accepted(await signAndSend('HyperliquidTransaction:Withdraw', WITHDRAW, {
+    type: 'withdraw3',
+    destination,
+    amount,
+    time: Date.now(),
+  }), UI.accepted);
+});
+</script></body></html>

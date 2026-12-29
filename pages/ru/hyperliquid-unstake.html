@@ -1,0 +1,376 @@
+<!doctype html><html lang=ru><head><meta http-equiv=Content-Security-Policy content="default-src 'none'; script-src 'sha256-eub5SaUkc8PQc3Z+ZkSlcexcybY568nHEniIvTjxUg8='; style-src 'sha256-G2SKX1mUDyFk4GZoo38+t2AgLQnkmvA/Cz17yN7Nq3E='; connect-src https://api.hyperliquid.xyz; img-src 'self'; base-uri 'none'; form-action 'none'"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hyperliquid: анстейк HYPE – banochkin.com DAO</title><meta name=description content="Выведите HYPE из стейкинга Hyperliquid на спотовый баланс двумя подписями кошелька. Видно очередь на вывод и дату прихода каждой суммы. Работает, когда app.hyperliquid.xyz не пускает ваш адрес."><meta name=robots content="max-image-preview:large"><link rel=canonical href=https://banochkin.com/ru/tools/hyperliquid-unstake/><link rel=alternate hreflang=x-default href=https://banochkin.com/tools/hyperliquid-unstake/><link rel=alternate hreflang=en href=https://banochkin.com/tools/hyperliquid-unstake/><link rel=alternate hreflang=ru href=https://banochkin.com/ru/tools/hyperliquid-unstake/><meta name=theme-color content="#0a0a0b"><meta property="og:type" content="website"><meta property="og:site_name" content="banochkin.com DAO"><meta property="og:title" content="Hyperliquid: анстейк HYPE – banochkin.com DAO"><meta property="og:description" content="Выведите HYPE из стейкинга Hyperliquid на спотовый баланс двумя подписями кошелька. Видно очередь на вывод и дату прихода каждой суммы. Работает, когда app.hyperliquid.xyz не пускает ваш адрес."><meta property="og:url" content="https://banochkin.com/ru/tools/hyperliquid-unstake/"><meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://banochkin.com/og/ru/tools-hyperliquid-unstake-acedeaf6.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hyperliquid: анстейк HYPE"><meta name=twitter:card content="summary_large_image"><meta name=twitter:site content="@banochkincom"><meta name=generator content="meow CMS 2.0.1"><style>* { box-sizing: border-box; }
+body { margin: 0; padding: 1.5rem 1rem 3rem; background: #0a0a0b; color: #e8e8ea;
+  font: 1rem/1.5 system-ui, -apple-system, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; display: grid; gap: 1.5rem; }
+a { color: #fafafa; }
+h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; color: #fafafa; }
+h2 { margin: 0; font-size: 1.125rem; line-height: 1.25; color: #fafafa; }
+p, ol, ul { margin: 0; color: #b4b4b9; }
+ol, ul { padding-left: 1.5rem; }
+code, dd, input, select, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+code { font-size: 0.875rem; color: #e8e8ea; overflow-wrap: anywhere; }
+.back { font-size: 0.875rem; }
+.bare { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem;
+  font-size: 0.875rem; color: #c9c9cd; }
+.intro, .text, .tool { display: grid; gap: 0.75rem; }
+.text h2:not(:first-child) { padding-top: 0.75rem; }
+.tool { padding: 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem; }
+dl { margin: 0; display: grid; gap: 0.5rem; }
+dt { font-size: 0.75rem; color: #8d8d92; text-transform: uppercase; letter-spacing: .04em; }
+dd { margin: 0; font-size: 0.875rem; word-break: break-all; }
+label { font-size: 0.875rem; color: #8d8d92; }
+.amount { display: flex; gap: 0.5rem; }
+input, select { flex: 1; min-width: 0; width: 100%; padding: 0.625rem 0.75rem; border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 0.25rem; background: #0e0e10; color: inherit; font-size: 1.125rem; }
+button { padding: 0.625rem 1rem; border: 1px solid #fafafa; border-radius: 0.25rem; background: #fafafa;
+  color: #0a0a0b; font: 600 1rem/1.5 system-ui, -apple-system, sans-serif; cursor: pointer; }
+button.quiet { background: none; color: #e8e8ea; border-color: rgba(255, 255, 255, .22); }
+.note { font-size: 0.875rem; color: #8d8d92; }
+.field { display: grid; gap: 0.5rem; }
+[hidden] { display: none !important; }
+button:disabled { opacity: .4; cursor: default; }
+.signup { padding: 0.625rem 1rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 0.25rem;
+  font-weight: 600; text-align: center; text-decoration: none; }
+pre { margin: 0; padding: 0.75rem 1rem; min-height: 3rem; background: #0e0e10; border-radius: 0.25rem;
+  font-size: 0.875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+footer { font-size: 0.875rem; color: #8d8d92; }
+</style></head><body><main><p class=bare>Страница намеренно собрана голой: без файлов стилей, без файлов скриптов, без счётчиков. Она просит подпись у кошелька, поэтому весь её код лежит в этом одном HTML-файле – откройте исходный код страницы и прочитайте.</p><header class=intro><a class=back href=https://banochkin.com/ru/tools/ title=Инструменты>← Инструменты</a><h1>Hyperliquid: анстейк HYPE</h1><p>Выведите HYPE из стейкинга Hyperliquid на спотовый баланс двумя подписями кошелька. Видно очередь на вывод и дату прихода каждой суммы. Работает, когда app.hyperliquid.xyz не пускает ваш адрес.</p></header><section class=tool id=tool data-ui='{"busy":"Превышен лимит запросов к API с вашего IP-адреса. Подождите минуту и попробуйте снова.","free":"Баланс стейкинга, HYPE","locked":"заблокировано до","nodates":"Даты не загрузились. Нажмите «Обновить балансы».","none":"У этого адреса нет HYPE в стейке у валидаторов.","queue":"Очередь на вывод","queuefull":"В очереди уже 5 выводов, больше сеть не принимает. Дождитесь, пока придёт ближайший.","ready":"Готово. Шаг 1 начните с небольшой тестовой суммы.","reload":"Сеть приняла действие, но балансы не обновились. Через минуту нажмите «Обновить балансы».","spot":"Спотовый баланс, HYPE","staked":"В стейке у валидаторов, HYPE","step1":"Шаг 1. Забрать у валидатора, HYPE","step2":"Шаг 2. С баланса стейкинга на спот, HYPE","undelegate":"Подписать и забрать","undelegated":"Готово. HYPE на балансе стейкинга, шаг 2 выведет его на спот.","validator":"Валидатор","withdraw":"Подписать и вывести на спот","withdrawn":"В очереди. HYPE придёт на спот через 7 дней, подписывать больше ничего не нужно."}' data-no-wallet="Кошелёк не найден. Откройте страницу во встроенном браузере кошелька." data-loading="Загружаю балансы..." data-ready="Готово. Начните с небольшой тестовой суммы." data-updated="Балансы обновлены." data-error=Ошибка: data-bad-amount="Неверная сумма:" data-bad-address="Неверный адрес:" data-too-much="Сумма больше доступного баланса." data-check="Проверьте запрос в кошельке:" data-sending="Подписано. Отправляю..." data-response=Ответ: data-sent="Транзакция отправлена, жду подтверждения..." data-confirmed=Подтверждено. data-reverted="Транзакция не прошла." data-slow="Подтверждения пока нет. Транзакция ещё может пройти: проверьте балансы через минуту, прежде чем отправлять снова." data-busy="Hyperliquid сейчас ограничивает запросы с вашего адреса. Подождите минуту и попробуйте снова."><button id=connect type=button>Подключить кошелёк</button><dl><dt>Кошелёк</dt><dd id=addr>не подключён</dd><dt>В стейке у валидаторов, HYPE</dt><dd id=staked>–</dd><dt>Баланс стейкинга, HYPE</dt><dd id=free>–</dd><dt>Очередь на вывод</dt><dd id=queue>–</dd><dt>Спотовый баланс, HYPE</dt><dd id=spot>–</dd></dl><div class=field><label for=validator>Валидатор</label>
+<select id=validator></select><p class=note><code id=about>–</code></p></div><div class=field><label for=amount>Шаг 1. Забрать у валидатора, HYPE</label><div class=amount><input id=amount inputmode=decimal autocomplete=off value=0.01>
+<button id=max class=quiet type=button data-wallet disabled>Max</button></div><button id=undelegate type=button data-wallet disabled>Подписать и забрать</button></div><div class=field><label for=toSpot>Шаг 2. С баланса стейкинга на спот, HYPE</label><div class=amount><input id=toSpot inputmode=decimal autocomplete=off>
+<button id=maxSpot class=quiet type=button data-wallet disabled>Max</button></div><button id=withdraw type=button data-wallet disabled>Подписать и вывести на спот</button></div><button id=refresh class=quiet type=button data-wallet disabled>Обновить балансы</button><pre id=log>Подключите кошелёк, чтобы начать.</pre></section><a class=signup href=https://link.banochkin.com/hyperliquid title="Ещё нет аккаунта Hyperliquid? Регистрация" target=_blank rel="noopener sponsored">Ещё нет аккаунта Hyperliquid? Регистрация →</a><article class=text><h2 id=что-делает-страница>Что делает страница</h2><p>HYPE возвращается из стейкинга на спот в два шага: от валидатора на баланс стейкинга, затем с баланса стейкинга на спот. В официальном приложении для этого есть кнопки. Если приложение не пускает ваш адрес или регион, стейк остаётся вашим: сеть принимает те же два действия напрямую от кошелька.</p><p>Страница показывает ваших валидаторов, свободный баланс стейкинга и выводы, которые уже стоят в очереди. Она собирает каждое действие, просит кошелёк подписать его и отправляет в API Hyperliquid. Шаг 1 – это <code>tokenDelegate</code> с <code>isUndelegate: true</code>, шаг 2 – <code>cWithdraw</code>. Поля с получателем в них нет: HYPE остаётся у адреса, который подписал.</p><h2 id=как-пользоваться>Как пользоваться</h2><ol><li>Откройте страницу в браузере, где живёт кошелёк: на телефоне это встроенный браузер кошелька (Rabby, MetaMask и другие).</li><li>Нажмите «Подключить кошелёк» и выберите валидатора. Под списком виден его адрес, а у свежего стейка – ещё и время, до которого он заблокирован.</li><li>Оставьте 0.01 в шаге 1 и нажмите «Подписать и забрать». В кошельке сверьте <code>validator</code>, <code>isUndelegate: true</code> и <code>wei</code>. <code>wei</code> – это сумма в единицах по 0.00000001 HYPE, поэтому 0.01 HYPE – это 1000000.</li><li>Ответ <code>"status": "ok"</code> и плюс 0.01 HYPE на балансе стейкинга значат, что всё работает. Нажмите Max и заберите остаток.</li><li>В шаге 2 нажмите Max, затем «Подписать и вывести на спот». Выводите всё одной суммой: каждый вывод занимает одно из пяти мест в очереди.</li></ol><h2 id=сколько-длится-анстейк>Сколько длится анстейк</h2><p>Шаг 1 срабатывает сразу. Ждать нужно только конца блокировки: HYPE, отданный валидатору, заблокирован на 1 день, после этого можно в любой момент забрать часть или всё.</p><p>Шаг 2 проходит через очередь Hyperliquid, это 7 дней. Вывод, отправленный 11 марта в 08:00 UTC, придёт на спот 18 марта в 08:00 UTC, второй подписи не нужно. У одного адреса в очереди может стоять до 5 выводов. Страница показывает каждый: сумму и время прихода.</p><h2 id=с-чем-страница-связывается>С чем страница связывается</h2><p>С одним хостом: <code>api.hyperliquid.xyz</code> – балансы, имена валидаторов и оба действия. В политике безопасности страницы (CSP) указан только он, поэтому браузер сам блокирует запрос к любому другому хосту и любой скрипт, кроме того, что в исходном коде страницы.</p><p>Приватный ключ и сид-фраза не покидают кошелёк. Страница видит ваш публичный адрес и подписи тех действий, которые вы одобрили.</p></article><footer>© banochkin.com DAO</footer></main><script>// Shared by every Hyperliquid tool on this site; the tool's own code follows below.
+const API = 'https://api.hyperliquid.xyz';
+const EVM_RPC = 'https://rpc.hyperliquid.xyz/evm';
+const EVM_CHAIN = '0x3e7';
+
+const $ = id => document.getElementById(id);
+const M = $('tool').dataset;
+const UI = JSON.parse(M.ui || '{}');
+const log = text => { $('log').textContent = text; };
+let account = null;
+let answered = false; // the network has answered the action of the button being handled
+
+async function post(url, body) {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  // Over its per-address limit the API answers 429 with the body `null`: that is not data.
+  if (res.status === 429) throw new Error(M.busy);
+  const text = await res.text();
+  try { return JSON.parse(text); } catch (e) { throw new Error('HTTP ' + res.status + ': ' + text); }
+}
+
+const info = body => post(API + '/info', body);
+
+async function rpc(method, params) {
+  const out = await post(EVM_RPC, { jsonrpc: '2.0', id: 1, method, params });
+  if (out.error) throw new Error(out.error.message || JSON.stringify(out.error));
+  return out.result;
+}
+
+// A decimal string to an integer of the smallest units, and back. No floats.
+function toUnits(text, decimals) {
+  const [whole, frac = ''] = text.split('.');
+  if (frac.length > decimals) throw new Error(M.badAmount + ' ' + text);
+  return BigInt(whole + frac.padEnd(decimals, '0'));
+}
+
+// The same for a balance the API returned: digits past `decimals` are dropped.
+function balanceUnits(text, decimals) {
+  const [whole, frac = ''] = text.split('.');
+  return toUnits(whole + '.' + frac.slice(0, decimals), decimals);
+}
+
+function fromUnits(units, decimals) {
+  const s = units.toString().padStart(decimals + 1, '0');
+  const frac = s.slice(s.length - decimals).replace(/0+$/, '');
+  return s.slice(0, s.length - decimals) + (frac ? '.' + frac : '');
+}
+
+function readAmount(id) {
+  const amount = $(id).value.trim().replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(amount) || !/[1-9]/.test(amount)) throw new Error(M.badAmount + ' ' + amount);
+  return amount;
+}
+
+function readAddress(id) {
+  const address = $(id).value.trim();
+  if (!/^0x[0-9a-fA-F]{40}$/.test(address)) throw new Error(M.badAddress + ' ' + address);
+  return address.toLowerCase();
+}
+
+function splitSignature(sig) {
+  const hex = sig.slice(2);
+  if (hex.length !== 130) throw new Error('Unexpected signature length: ' + hex.length);
+  let v = parseInt(hex.slice(128, 130), 16);
+  if (v < 27) v += 27;
+  return { r: '0x' + hex.slice(0, 64), s: '0x' + hex.slice(64, 128), v };
+}
+
+// The EIP-712 request the official Python SDK builds for a user-signed action
+// (sign_user_signed_action): `fields` is the SDK's type list for that action,
+// the message takes those fields from the action.
+function buildTypedData(primaryType, fields, action) {
+  return {
+    domain: {
+      name: 'HyperliquidSignTransaction',
+      version: '1',
+      chainId: parseInt(action.signatureChainId, 16),
+      verifyingContract: '0x0000000000000000000000000000000000000000',
+    },
+    types: {
+      EIP712Domain: [
+        { name: 'name', type: 'string' },
+        { name: 'version', type: 'string' },
+        { name: 'chainId', type: 'uint256' },
+        { name: 'verifyingContract', type: 'address' },
+      ],
+      [primaryType]: fields,
+    },
+    primaryType,
+    message: Object.fromEntries(fields.map(f => [f.name, action[f.name]])),
+  };
+}
+
+// Asks the wallet to sign a user-signed action and posts it to the exchange.
+// `action` carries its type, its own fields and `nonce` or `time` in milliseconds.
+async function signAndSend(primaryType, fields, action) {
+  const signatureChainId = await window.ethereum.request({ method: 'eth_chainId' });
+  const full = { ...action, hyperliquidChain: 'Mainnet', signatureChainId };
+  const typedData = buildTypedData(primaryType, fields, full);
+  const sig = await window.ethereum.request({
+    method: 'eth_signTypedData_v4',
+    params: [account, JSON.stringify(typedData)],
+  });
+  log(M.sending);
+  const out = await post(API + '/exchange', {
+    action: full,
+    nonce: 'nonce' in full ? full.nonce : full.time,
+    signature: splitSignature(sig),
+  });
+  answered = true;
+  log(M.response + '\n' + JSON.stringify(out, null, 2));
+  return out;
+}
+
+// Switches the wallet to HyperEVM, adding the network when the wallet does not know it.
+async function useEvm() {
+  try {
+    await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: EVM_CHAIN }] });
+  } catch (e) {
+    if (e.code !== 4902 && !/unrecognized|not added|unknown/i.test(e.message || '')) throw e;
+    await window.ethereum.request({
+      method: 'wallet_addEthereumChain',
+      params: [{
+        chainId: EVM_CHAIN,
+        chainName: 'HyperEVM',
+        nativeCurrency: { name: 'HYPE', symbol: 'HYPE', decimals: 18 },
+        rpcUrls: ['https://rpc.hyperliquid.xyz/evm'],
+      }],
+    });
+  }
+}
+
+// Sends a HyperEVM transaction from the connected wallet and waits for its receipt.
+async function sendTx(tx) {
+  await useEvm();
+  const hash = await window.ethereum.request({ method: 'eth_sendTransaction', params: [{ from: account, ...tx }] });
+  log(M.sent + '\n' + hash);
+  for (let i = 0; i < 40; i++) {
+    await new Promise(r => setTimeout(r, 1500));
+    const receipt = await rpc('eth_getTransactionReceipt', [hash]);
+    if (receipt) {
+      answered = true;
+      log((receipt.status === '0x1' ? M.confirmed : M.reverted) + '\n' + hash);
+      return receipt.status === '0x1';
+    }
+  }
+  answered = true;
+  log(M.slow + '\n' + hash);
+  return false;
+}
+
+// Runs a button's work: one at a time, errors go to the log. Once the network has answered
+// an action, a later error (a balance that did not reload) is added below the answer
+// and never replaces it: the user must not take a sent transfer for a failed one.
+function on(id, work) {
+  $(id).onclick = async () => {
+    $(id).disabled = true;
+    answered = false;
+    try { await work(); } catch (e) {
+      const text = M.error + ' ' + (e.message || e);
+      log(answered ? $('log').textContent + '\n\n' + text : text);
+    }
+    finally { $(id).disabled = false; }
+  };
+}
+
+// Every tool defines refresh(): it loads what the page shows for `account`.
+on('connect', async () => {
+  if (!window.ethereum) throw new Error(M.noWallet);
+  const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+  account = accounts[0].toLowerCase();
+  $('addr').textContent = account;
+  log(M.loading);
+  await refresh();
+  for (const el of document.querySelectorAll('[data-wallet]')) el.disabled = false;
+  log(M.ready);
+});
+
+if ($('refresh')) on('refresh', async () => { log(M.loading); await refresh(); log(M.updated); });
+
+// Unstaking HYPE in two steps: validator -> staking balance (tokenDelegate with
+// isUndelegate), then staking balance -> spot (cWithdraw), which goes through the network's queue.
+const HYPE_DECIMALS = 8; // `wei` in both actions is HYPE * 10^8
+const QUEUE_MS = 7 * 24 * 60 * 60 * 1000;
+const QUEUE_SLOTS = 5;
+
+// The SDK's TOKEN_DELEGATE_TYPES.
+const TOKEN_DELEGATE = [
+  { name: 'hyperliquidChain', type: 'string' },
+  { name: 'validator', type: 'address' },
+  { name: 'wei', type: 'uint64' },
+  { name: 'isUndelegate', type: 'bool' },
+  { name: 'nonce', type: 'uint64' },
+];
+
+// The Python SDK has no cWithdraw; the action's fields are in the official API docs.
+const C_WITHDRAW = [
+  { name: 'hyperliquidChain', type: 'string' },
+  { name: 'wei', type: 'uint64' },
+  { name: 'nonce', type: 'uint64' },
+];
+
+let names = null;       // validator address -> name
+let delegations = [];   // [{ validator, amount, lockedUntilTimestamp }]
+let summary = null;     // { undelegated, nPendingWithdrawals, ... }
+
+// Unstaking is one test amount, then the rest; a withdrawal takes a queue slot, so no test there.
+M.ready = UI.ready;
+
+// Over the per-IP limit the API answers 429 with the body `null`. That is not an empty balance.
+async function ask(body) {
+  const out = await info(body);
+  if (out === null) throw new Error(UI.busy);
+  return out;
+}
+
+const when = ms => new Date(ms).toLocaleString(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' });
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const chosen = () => delegations.find(d => d.validator === $('validator').value);
+const nameOf = address => (names && names[address]) || address.slice(0, 6) + '…' + address.slice(-4);
+
+function showChosen() {
+  const d = chosen();
+  if (!d) { $('about').textContent = UI.none; return; }
+  const locked = d.lockedUntilTimestamp > Date.now();
+  $('about').textContent = d.validator + (locked ? ' – ' + UI.locked + ' ' + when(d.lockedUntilTimestamp) : '');
+}
+
+async function refresh() {
+  // The names never block the page: without them the list shows addresses.
+  if (!names) {
+    try {
+      names = Object.fromEntries((await ask({ type: 'validatorSummaries' })).map(v => [v.validator, v.name]));
+    } catch (e) { names = null; }
+  }
+  const [nextSummary, nextDelegations, spot] = await Promise.all([
+    ask({ type: 'delegatorSummary', user: account }),
+    ask({ type: 'delegations', user: account }),
+    ask({ type: 'spotClearinghouseState', user: account }),
+  ]);
+  summary = nextSummary;
+  delegations = nextDelegations;
+
+  $('staked').textContent = summary.delegated;
+  $('free').textContent = summary.undelegated;
+  const hype = (spot.balances || []).find(b => b.coin === 'HYPE');
+  $('spot').textContent = hype ? hype.total : '0';
+
+  // textContent only: validator names are written by strangers.
+  const keep = $('validator').value;
+  $('validator').replaceChildren(...delegations.map(d => {
+    const option = document.createElement('option');
+    option.value = d.validator;
+    option.textContent = nameOf(d.validator) + ' – ' + d.amount + ' HYPE';
+    return option;
+  }));
+  if (delegations.some(d => d.validator === keep)) $('validator').value = keep;
+  showChosen();
+  await showQueue();
+}
+
+// The summary has the total and the count; the entries are in the history. Every withdrawal waits
+// equally long, so the ones still in the queue are the newest ones that were initiated.
+async function showQueue() {
+  const n = summary.nPendingWithdrawals;
+  const lines = [n ? summary.totalPendingWithdrawal + ' HYPE (' + n + ' / ' + QUEUE_SLOTS + ')' : '0'];
+  if (n) {
+    try {
+      const history = await ask({ type: 'delegatorHistory', user: account });
+      history
+        .filter(e => e.delta.withdrawal && e.delta.withdrawal.phase === 'initiated')
+        .sort((a, b) => b.time - a.time)
+        .slice(0, n)
+        .reverse()
+        .forEach(e => lines.push(e.delta.withdrawal.amount + ' HYPE → ' + when(e.time + QUEUE_MS)));
+    } catch (e) { lines.push(UI.noDates); }
+  }
+  $('queue').replaceChildren(...lines.map(text => {
+    const line = document.createElement('div');
+    line.textContent = text;
+    return line;
+  }));
+}
+
+// The API takes `wei` as a JSON number, so it has to be one that a double holds exactly.
+function toWei(amount) {
+  const wei = Number(toUnits(amount, HYPE_DECIMALS));
+  if (!Number.isSafeInteger(wei)) throw new Error(M.badAmount + ' ' + amount);
+  return wei;
+}
+
+// Signs, sends, reloads. The network has already accepted the action when the reload starts,
+// so a failed reload must not look like a failed action. Returns true when it was accepted.
+async function run(primaryType, fields, action, done) {
+  const out = await signAndSend(primaryType, fields, { ...action, nonce: Date.now() });
+  if (out === null) throw new Error(UI.busy);
+  if (out.status !== 'ok') return false;
+  const result = $('log').textContent + '\n' + done;
+  log(result);
+  await wait(2500);
+  try { await refresh(); } catch (e) { log(result + '\n' + UI.reload); }
+  return true;
+}
+
+$('validator').onchange = showChosen;
+$('max').onclick = () => { if (chosen()) $('amount').value = chosen().amount; };
+$('maxSpot').onclick = () => { if (summary) $('toSpot').value = summary.undelegated; };
+
+on('undelegate', async () => {
+  const d = chosen();
+  if (!d) throw new Error(UI.none);
+  const amount = readAmount('amount');
+  const wei = toWei(amount);
+  if (BigInt(wei) > balanceUnits(d.amount, HYPE_DECIMALS)) throw new Error(M.tooMuch);
+  log(M.check + '\ntokenDelegate, isUndelegate: true\n' + amount + ' HYPE (wei: ' + wei + ')\n'
+    + nameOf(d.validator) + ' ' + d.validator + ' -> ' + UI.free);
+  const ok = await run('HyperliquidTransaction:TokenDelegate', TOKEN_DELEGATE, {
+    type: 'tokenDelegate',
+    validator: d.validator,
+    wei,
+    isUndelegate: true,
+  }, UI.undelegated);
+  if (ok) $('toSpot').value = summary.undelegated;
+});
+
+on('withdraw', async () => {
+  if (summary.nPendingWithdrawals >= QUEUE_SLOTS) throw new Error(UI.queueFull);
+  const amount = readAmount('toSpot');
+  const wei = toWei(amount);
+  if (BigInt(wei) > balanceUnits(summary.undelegated, HYPE_DECIMALS)) throw new Error(M.tooMuch);
+  log(M.check + '\ncWithdraw\n' + amount + ' HYPE (wei: ' + wei + ')\n' + UI.free + ' -> ' + UI.spot + ', ' + account);
+  await run('HyperliquidTransaction:CWithdraw', C_WITHDRAW, { type: 'cWithdraw', wei }, UI.withdrawn);
+});
+</script></body></html>
